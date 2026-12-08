@@ -38,11 +38,16 @@ input{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
 nav button{flex:1;border:0;background:none;min-height:60px;font:500 14px inherit;color:var(--mut)}
 nav button[aria-current="page"]{color:var(--acc);font-weight:700}
+
+.install-app{position:fixed;right:16px;bottom:76px;z-index:5;border:0;border-radius:999px;background:var(--acc);color:var(--onacc);font:600 14px inherit;padding:12px 16px;box-shadow:0 4px 16px #0002;display:none}
+.install-app.visible{display:block}
+@media (display-mode:standalone){.install-app{display:none!important}}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <nav><button data-tab="machines">Machines</button><button data-tab="seance">Ma séance</button></nav>
+<button class="install-app" id="installApp" type="button">Installer l’application</button>
 <script>
 var M=[
 ["Presse à cuisses","Jambes","Quadriceps, fessiers","3 × 10","90 s","40 à 200 kg","Règle le dossier pour que les genoux restent alignés avec les pieds, sans verrouiller les jambes."],
@@ -102,6 +107,41 @@ document.addEventListener("click",function(e){
   draw();window.scrollTo(0,0);
 });
 draw();
+
+// Installation Android/Chrome et aide d’installation pour iPhone.
+var installPrompt=null;
+var installButton=document.getElementById("installApp");
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream}
+function isStandalone(){return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone===true}
+function refreshInstallButton(){
+  if(!installButton)return;
+  installButton.classList.toggle("visible",!isStandalone());
+}
+window.addEventListener("beforeinstallprompt",function(event){
+  event.preventDefault();
+  installPrompt=event;
+  refreshInstallButton();
+});
+window.addEventListener("appinstalled",function(){
+  installPrompt=null;
+  refreshInstallButton();
+});
+if(installButton){
+  installButton.addEventListener("click",async function(){
+    if(installPrompt){
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt=null;
+      refreshInstallButton();
+    }else if(isIOS()){
+      alert("Pour installer Muscu sur iPhone :\n1. Ouvre ce site dans Safari.\n2. Appuie sur le bouton Partager.\n3. Choisis « Sur l’écran d’accueil ».\n4. Appuie sur « Ajouter ».");
+    }else{
+      alert("Pour installer Muscu, ouvre le menu de ton navigateur puis choisis « Installer l’application » ou « Ajouter à l’écran d’accueil ».");
+    }
+  });
+}
+refreshInstallButton();
+
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
