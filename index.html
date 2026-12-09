@@ -63,7 +63,7 @@ function ex(n){return IX[n]!==undefined}
 function g(n){return M[IX[n]]}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function slug(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function img(n){return '<img src="images/'+slug(n)+'.jpg" alt="" loading="lazy" onerror="this.remove()">'}
+function img(n){var b="images/"+slug(n);return '<img src="'+b+'.jpg" alt="" loading="lazy" onerror="if(this.dataset.t){this.remove()}else{this.dataset.t=1;this.src=\''+b+'.png\'}">'}
 var IL={
 "Jambes":'<path d="M10 52h14"/><path d="M14 44l16-14 14 16"/><circle cx="14" cy="44" r="2"/><circle cx="30" cy="30" r="2"/><rect x="47" y="26" width="7" height="26" rx="2"/><path d="M44 46h3"/>',
 "Dos":'<path d="M12 12h40"/><circle cx="32" cy="27" r="4"/><path d="M32 33v20"/><path d="M32 38l-12-12-4-14"/><path d="M32 38l12-12 4-14"/><path d="M12 8v8M52 8v8"/>',
