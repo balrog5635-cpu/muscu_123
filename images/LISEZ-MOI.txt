@@ -1,0 +1,77 @@
+Photos des machines
+
+Pour afficher la photo d'une machine, ajoutez ici une image JPG portant le nom indique ci-dessous.
+Sans photo, la case grise reste affichee.
+Prenez vos propres photos a la salle, ou utilisez des images dont vous avez le droit de vous servir.
+
+Presse à cuisses -> presse-a-cuisses.jpg
+Presse inclinée -> presse-inclinee.jpg
+Hack squat -> hack-squat.jpg
+Squat Smith machine -> squat-smith-machine.jpg
+Leg extension -> leg-extension.jpg
+Leg curl assis -> leg-curl-assis.jpg
+Leg curl allongé -> leg-curl-allonge.jpg
+Adducteurs -> adducteurs.jpg
+Abducteurs -> abducteurs.jpg
+Mollets debout -> mollets-debout.jpg
+Mollets assis -> mollets-assis.jpg
+Presse à mollets -> presse-a-mollets.jpg
+Fessiers machine -> fessiers-machine.jpg
+Hip thrust machine -> hip-thrust-machine.jpg
+Tirage vertical -> tirage-vertical.jpg
+Tirage vertical prise serrée -> tirage-vertical-prise-serree.jpg
+Tirage horizontal -> tirage-horizontal.jpg
+Rowing assis -> rowing-assis.jpg
+Rowing buste penché machine -> rowing-buste-penche-machine.jpg
+Pull-over machine -> pull-over-machine.jpg
+Tractions assistées -> tractions-assistees.jpg
+Tirage unilatéral poulie -> tirage-unilateral-poulie.jpg
+Lombaires banc -> lombaires-banc.jpg
+Développé couché -> developpe-couche.jpg
+Développé incliné machine -> developpe-incline-machine.jpg
+Développé décliné machine -> developpe-decline-machine.jpg
+Développé couché Smith -> developpe-couche-smith.jpg
+Presse pectorale assise -> presse-pectorale-assise.jpg
+Pec deck -> pec-deck.jpg
+Écarté poulie vis-à-vis -> ecarte-poulie-vis-a-vis.jpg
+Dips machine -> dips-machine.jpg
+Développé épaules -> developpe-epaules.jpg
+Développé militaire Smith -> developpe-militaire-smith.jpg
+Élévations latérales -> elevations-laterales.jpg
+Oiseau machine -> oiseau-machine.jpg
+Face pull poulie -> face-pull-poulie.jpg
+Shrug machine -> shrug-machine.jpg
+Tirage menton poulie -> tirage-menton-poulie.jpg
+Curl biceps -> curl-biceps.jpg
+Curl pupitre machine -> curl-pupitre-machine.jpg
+Curl poulie basse -> curl-poulie-basse.jpg
+Curl marteau poulie -> curl-marteau-poulie.jpg
+Extension triceps poulie -> extension-triceps-poulie.jpg
+Extension triceps machine -> extension-triceps-machine.jpg
+Extension nuque poulie -> extension-nuque-poulie.jpg
+Abdos machine -> abdos-machine.jpg
+Rotation tronc machine -> rotation-tronc-machine.jpg
+Relevé de jambes chaise romaine -> releve-de-jambes-chaise-romaine.jpg
+Crunch poulie haute -> crunch-poulie-haute.jpg
+Planche -> planche.jpg
+Tapis de course -> tapis-de-course.jpg
+Vélo -> velo.jpg
+Vélo semi-allongé -> velo-semi-allonge.jpg
+Rameur -> rameur.jpg
+Elliptique -> elliptique.jpg
+Stepper -> stepper.jpg
+Air bike -> air-bike.jpg
+Presse horizontale -> presse-horizontale.jpg
+Fentes Smith machine -> fentes-smith-machine.jpg
+Fessiers poulie -> fessiers-poulie.jpg
+Tirage poitrine prise large -> tirage-poitrine-prise-large.jpg
+Tirage bras tendus poulie -> tirage-bras-tendus-poulie.jpg
+Écarté incliné poulie -> ecarte-incline-poulie.jpg
+Élévations frontales poulie -> elevations-frontales-poulie.jpg
+Élévations latérales poulie -> elevations-laterales-poulie.jpg
+Curl barre EZ poulie -> curl-barre-ez-poulie.jpg
+Extension triceps corde -> extension-triceps-corde.jpg
+Kickback triceps poulie -> kickback-triceps-poulie.jpg
+Relevé de bassin machine -> releve-de-bassin-machine.jpg
+Ski erg -> ski-erg.jpg
+Marche inclinée tapis -> marche-inclinee-tapis.jpg

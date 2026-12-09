@@ -57,5 +57,19 @@ var M=[
 ["Rameur", "Cardio", "Cardio, dos, jambes", "15 min", "—", "Sans charge", "Pousse avec les jambes avant de tirer"],
 ["Elliptique", "Cardio", "Cardio, tout le corps", "20 min", "—", "Sans charge", "Peu d’impact sur les articulations"],
 ["Stepper", "Cardio", "Cardio, fessiers, cuisses", "15 min", "—", "Sans charge", "Garde le buste droit, sans t’appuyer"],
-["Air bike", "Cardio", "Cardio, tout le corps", "10 min", "—", "Sans charge", "Alterne efforts courts et récupération"]
+["Air bike", "Cardio", "Cardio, tout le corps", "10 min", "—", "Sans charge", "Alterne efforts courts et récupération"],
+["Presse horizontale", "Jambes", "Quadriceps, fessiers", "3 × 10", "90 s", "40 à 200 kg", "Pousse avec tout le pied, dos calé"],
+["Fentes Smith machine", "Jambes", "Quadriceps, fessiers", "3 × 10", "90 s", "10 à 80 kg", "Pas assez long, buste droit"],
+["Fessiers poulie", "Jambes", "Fessiers", "3 × 12", "60 s", "5 à 40 kg", "Pousse le talon vers l’arrière, dos stable"],
+["Tirage poitrine prise large", "Dos", "Dorsaux", "3 × 10", "90 s", "20 à 90 kg", "Tire vers le haut de la poitrine"],
+["Tirage bras tendus poulie", "Dos", "Dorsaux", "3 × 12", "60 s", "10 à 50 kg", "Bras presque tendus, ventre gainé"],
+["Écarté incliné poulie", "Pectoraux", "Haut des pectoraux", "3 × 12", "60 s", "5 à 30 kg", "Mouvement ample, épaules basses"],
+["Élévations frontales poulie", "Épaules", "Avant des épaules", "3 × 12", "60 s", "5 à 30 kg", "Monte jusqu’à hauteur des yeux"],
+["Élévations latérales poulie", "Épaules", "Deltoïdes", "3 × 12", "60 s", "5 à 25 kg", "Léger pli du coude, sans élan"],
+["Curl barre EZ poulie", "Bras", "Biceps", "3 × 10", "60 s", "10 à 50 kg", "Coudes fixes contre le corps"],
+["Extension triceps corde", "Bras", "Triceps", "3 × 12", "60 s", "10 à 50 kg", "Écarte la corde en bas du mouvement"],
+["Kickback triceps poulie", "Bras", "Triceps", "3 × 12", "60 s", "5 à 25 kg", "Coude fixe, buste penché stable"],
+["Relevé de bassin machine", "Abdos", "Bas des abdominaux", "3 × 12", "60 s", "10 à 50 kg", "Monte lentement, sans élan"],
+["Ski erg", "Cardio", "Cardio, dos, bras", "10 min", "—", "Sans charge", "Tire avec le dos, pas seulement les bras"],
+["Marche inclinée tapis", "Cardio", "Cardio, fessiers", "20 min", "—", "Sans charge", "Pente modérée, sans t’appuyer aux barres"]
 ];
