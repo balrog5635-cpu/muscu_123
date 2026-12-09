@@ -45,6 +45,7 @@ nav button{font-size:13px}
 .sm{flex:1;font-size:12px}.sm input{height:44px;width:100%;font-size:16px}
 .chk{border:1px solid var(--line);background:none;color:var(--ink);border-radius:12px;min-height:44px;padding:0 14px;font:600 14px inherit;flex:none}.chk[aria-pressed="true"]{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
 .card.set{gap:8px}
+.thumb svg{width:68%;height:68%}.big svg{width:96px;height:96px}
 .thumb img,.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:400 16px inherit;background:var(--card);color:var(--ink)}
 </style>
@@ -63,7 +64,16 @@ function g(n){return M[IX[n]]}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function slug(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
 function img(n){return '<img src="images/'+slug(n)+'.jpg" alt="" loading="lazy" onerror="this.remove()">'}
-function th(n){return '<div class="thumb"><span>Photo</span>'+img(n)+'</div>'}
+var IL={
+"Jambes":'<path d="M10 52h14"/><path d="M14 44l16-14 14 16"/><circle cx="14" cy="44" r="2"/><circle cx="30" cy="30" r="2"/><rect x="47" y="26" width="7" height="26" rx="2"/><path d="M44 46h3"/>',
+"Dos":'<path d="M12 12h40"/><circle cx="32" cy="27" r="4"/><path d="M32 33v20"/><path d="M32 38l-12-12-4-14"/><path d="M32 38l12-12 4-14"/><path d="M12 8v8M52 8v8"/>',
+"Pectoraux":'<path d="M8 48h48"/><circle cx="14" cy="40" r="3.5"/><path d="M19 41h24"/><path d="M26 41V18M38 41V18"/><path d="M14 18h36"/><path d="M12 13v10M52 13v10"/>',
+"Épaules":'<circle cx="32" cy="16" r="4"/><path d="M32 22v30"/><path d="M32 28H12M32 28h20"/><path d="M12 22v12M52 22v12"/><path d="M8 25v6M56 25v6"/>',
+"Bras":'<path d="M20 8v28l20-14"/><circle cx="20" cy="36" r="2.5"/><path d="M40 14v16"/><path d="M35 14h10M35 30h10"/>',
+"Abdos":'<path d="M6 52h52"/><circle cx="12" cy="31" r="3.5"/><path d="M15 35l8 11"/><path d="M23 46l12-14 10 14"/><path d="M45 46h8"/>',
+"Cardio":'<path d="M32 54C14 42 8 32 8 24a10 10 0 0 1 24-4 10 10 0 0 1 24 4c0 8-6 18-24 30z"/><path d="M14 34h12l4-8 6 14 4-6h10"/>'};
+function ill(gp){return '<svg viewBox="0 0 64 64" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(IL[gp]||"")+'</svg>'}
+function th(n){return '<div class="thumb">'+ill(g(n)[1])+img(n)+'</div>'}
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v=="object"?v:d}catch(e){return d}}
 function key(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function nid(){return "s"+Date.now().toString(36)+Math.floor(Math.random()*99)}
@@ -100,7 +110,7 @@ function list(){
   return h+'<p class="mut">Séries, répétitions et poids sont des repères indicatifs, à adapter à ton niveau.</p>';
 }
 function fiche(){
-  var m=g(st.open),r=R(m),f=st.fav.indexOf(m[0])>=0,a=st.addm,h='<button class="link" data-back="1">← Retour aux machines</button><div class="big"><span>Photo de la machine</span>'+img(m[0])+'</div><div class="mut" style="color:var(--acc);font-weight:600">'+m[1]+'</div><h1>'+m[0]+'</h1><button class="link" data-fav="'+m[0]+'">'+(f?'★ Retirer des favoris':'☆ Ajouter aux favoris')+'</button><div class="col">'+kv("Muscles travaillés",m[2])+kv("Séries × reps conseillées",r[0])+kv("Repos entre séries",r[1])+kv("Plage de poids",m[5])+'</div><div class="col">'+m[6]+'</div>';
+  var m=g(st.open),r=R(m),f=st.fav.indexOf(m[0])>=0,a=st.addm,h='<button class="link" data-back="1">← Retour aux machines</button><div class="big">'+ill(m[1])+img(m[0])+'</div><div class="mut" style="color:var(--acc);font-weight:600">'+m[1]+'</div><h1>'+m[0]+'</h1><button class="link" data-fav="'+m[0]+'">'+(f?'★ Retirer des favoris':'☆ Ajouter aux favoris')+'</button><div class="col">'+kv("Muscles travaillés",m[2])+kv("Séries × reps conseillées",r[0])+kv("Repos entre séries",r[1])+kv("Plage de poids",m[5])+'</div><div class="col">'+m[6]+'</div>';
   if(st.msg)h+='<div class="col" role="status">'+st.msg+'</div>';
   h+='<div class="col"><div class="name">Ajouter à une séance</div><label>Séance<select id="sl">';
   st.S.forEach(function(x){h+='<option value="'+x.id+'"'+(a.id==x.id?' selected':'')+'>'+esc(x.name)+'</option>'});
