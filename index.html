@@ -72,6 +72,76 @@ nav button[aria-current="page"]{color:#ff986a}
 .backup-dot{width:9px;height:9px;border-radius:50%;background:#65c98a;flex:none;margin-top:5px;box-shadow:0 0 10px #65c98a66}
 @media(max-width:390px){.detail-hero{grid-template-columns:105px 1fr}.detail-title{font-size:21px}}
 
+
+
+/* MUSCU — refonte visuelle premium, sans toucher aux logos */
+:root{--bg:#0b0e10;--card:#151a1e;--ink:#f5f7f4;--mut:#9aa5a5;--acc:#d7ff45;--onacc:#11150b;--line:#293137;--ph:#20282d;color-scheme:dark}
+html{background:var(--bg);scroll-behavior:smooth}
+body{min-height:100vh;background:radial-gradient(ellipse at 82% 0%,rgba(215,255,69,.105),transparent 30%),radial-gradient(ellipse at 8% 30%,rgba(255,111,55,.07),transparent 28%),#0b0e10;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em}
+main{max-width:980px;padding:34px 26px 116px;gap:18px}
+h1{font-size:clamp(29px,5vw,42px);font-weight:850;letter-spacing:-.055em;line-height:1.04}
+.mut{color:var(--mut);font-size:13px;line-height:1.45}
+.card,.col{background:linear-gradient(145deg,rgba(26,33,37,.98),rgba(17,22,25,.98));border:1px solid rgba(255,255,255,.065);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.card{padding:15px 16px;gap:14px;transition:transform .18s ease,border-color .18s ease,background .18s ease}
+button.card:active,.btn:active,.chip:active{transform:scale(.985)}
+.thumb{width:62px;height:62px;border-radius:16px;background:linear-gradient(145deg,#29343a,#182025);border:1px solid rgba(255,255,255,.06)}
+.big{border-radius:22px;background:linear-gradient(145deg,#263138,#151c20)}
+.name{font-weight:750;font-size:15px;letter-spacing:-.025em}
+.right{font-size:13px;color:var(--acc)}
+.chips{gap:9px;padding:2px 0 5px}
+.chip{min-height:40px;padding:0 16px;border:1px solid #303a3e;border-radius:999px;background:#151b1e;color:#b9c2c0;font-size:13px;font-weight:700;transition:.18s}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#10140a;box-shadow:0 5px 18px rgba(215,255,69,.18)}
+.btn{min-height:52px;padding:0 22px;border-radius:15px;background:var(--acc);color:#11150b;font-size:15px;font-weight:850;letter-spacing:-.015em;box-shadow:0 8px 22px rgba(215,255,69,.15);transition:transform .18s,filter .18s}
+.btn:hover{filter:brightness(1.06)}
+.btn.alt{background:#20282c;border:1px solid #354147;color:var(--ink);box-shadow:none}
+input,select{min-height:50px;border:1px solid #344047;border-radius:14px;background:#11171a;color:var(--ink);padding:0 15px;outline:none}
+input:focus,select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(215,255,69,.1)}
+label{color:#aeb9b6;font-size:12px;font-weight:750;letter-spacing:.015em}
+.col{padding:19px;gap:13px}
+.link{color:var(--acc);font-weight:750}
+.kv{padding:4px 0}
+.kv span:last-child{font-weight:800}
+nav{position:fixed;z-index:20;left:50%;right:auto;bottom:16px;transform:translateX(-50%);width:min(720px,calc(100% - 28px));padding:7px;gap:4px;border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(18,24,27,.88);backdrop-filter:blur(22px);box-shadow:0 18px 55px rgba(0,0,0,.5)}
+nav button{min-height:53px;border-radius:14px;color:#8f9b9b;font-size:12px;font-weight:750;transition:.18s}
+nav button[aria-current="page"]{background:var(--acc);color:#11150b;box-shadow:0 5px 18px rgba(215,255,69,.14)}
+.day{border-radius:13px}.day.today{background:var(--acc);color:#11150b}.day.sel{outline-color:var(--acc)}
+.chk{border:1px solid #39454a;border-radius:13px;background:#1a2226;color:var(--ink);font-weight:750}.chk[aria-pressed="true"]{background:var(--acc);color:#11150b;border-color:var(--acc)}
+.detail-hero{background:linear-gradient(135deg,#263238,#141b1f);border:1px solid #39464b;border-radius:22px;padding:18px}
+.detail-section{background:linear-gradient(145deg,#1b2428,#141a1e);border:1px solid #303b40;border-radius:18px;padding:18px}
+.detail-section h2{font-size:15px;font-weight:800}
+.detail-kicker{color:var(--acc)}
+.safety-note{border-left:3px solid var(--acc);background:#25271d;color:#dce4c5;border-radius:12px;padding:13px}
+.backup-status{background:linear-gradient(145deg,#1b2922,#141c19)}
+.backup-dot{background:#b4ed64;box-shadow:0 0 12px #b4ed6470}
+/* Accueil : hiérarchie claire et espaces respirants */
+.home-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:1px}
+.home-date{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#a6b0ac}
+.home-eyebrow{display:flex;align-items:center;gap:8px;color:var(--acc);font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase}
+.home-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+.home-hero{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:22px;min-height:250px;padding:clamp(23px,5vw,38px);border:1px solid rgba(215,255,69,.2);border-radius:28px;background:radial-gradient(circle at 85% 20%,rgba(215,255,69,.22),transparent 26%),radial-gradient(circle at 100% 100%,rgba(255,111,55,.16),transparent 35%),linear-gradient(120deg,#202a2d 0%,#111719 70%);box-shadow:0 22px 60px rgba(0,0,0,.28)}
+.home-hero:after{content:"";position:absolute;z-index:-1;width:260px;height:260px;right:-60px;bottom:-130px;border:1px solid rgba(215,255,69,.18);border-radius:50%;box-shadow:0 0 0 28px rgba(215,255,69,.025),0 0 0 58px rgba(215,255,69,.02)}
+.home-copy{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
+.home-title{font-size:clamp(34px,6vw,58px);line-height:.98;font-weight:950;letter-spacing:-.065em;max-width:560px;margin:0}
+.home-title em{font-style:normal;color:var(--acc)}
+.home-sub{max-width:410px;color:#b4c0bc;font-size:14px;line-height:1.55}
+.home-hero .btn{min-width:190px}
+.home-orbit{justify-self:center;position:relative;width:min(190px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(215,255,69,.18),rgba(215,255,69,.035) 55%,transparent 56%);border:1px solid rgba(215,255,69,.24);box-shadow:inset 0 0 35px rgba(215,255,69,.07),0 0 45px rgba(215,255,69,.06)}
+.home-orbit:before,.home-orbit:after{content:"";position:absolute;inset:13px;border:1px dashed rgba(215,255,69,.25);border-radius:50%}.home-orbit:after{inset:-10px;border-style:solid;border-color:rgba(255,255,255,.07)}
+.home-orbit span{font-size:55px;font-weight:950;letter-spacing:-.08em;color:var(--acc);text-shadow:0 0 30px rgba(215,255,69,.25)}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.home-stat{padding:17px 18px;border:1px solid rgba(255,255,255,.065);border-radius:18px;background:linear-gradient(145deg,#1a2226,#12181b)}
+.home-stat strong{display:block;font-size:27px;font-weight:900;letter-spacing:-.06em;color:#f6f8f2}.home-stat span{display:block;margin-top:3px;font-size:11px;color:#9eaaa6;font-weight:750;text-transform:uppercase;letter-spacing:.08em}
+.home-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:7px 0 0}.home-section-head h2{font-size:20px;font-weight:850;letter-spacing:-.04em;margin:0}
+.home-quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.home-quick .card{min-height:92px;margin:0}
+.home-quick .quick-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:rgba(215,255,69,.1);color:var(--acc);font-size:20px;flex:none}
+.home-quick .name{font-size:14px}.home-quick .mut{font-size:12px}
+.home-note{padding:14px 17px;border-radius:16px;background:linear-gradient(100deg,rgba(215,255,69,.1),rgba(215,255,69,.025));border:1px solid rgba(215,255,69,.13);color:#c6d0bd;font-size:13px;line-height:1.5}
+.home-note b{color:var(--acc)}
+@media(min-width:760px){main{padding-top:42px}.home-hero{min-height:290px}.home-stats{gap:16px}.home-stat{padding:20px 22px}.card:hover{border-color:rgba(215,255,69,.22);transform:translateY(-1px)}}
+@media(max-width:600px){main{padding:24px 16px 110px;gap:15px}.home-hero{grid-template-columns:1fr;min-height:unset;padding:25px 22px}.home-orbit{position:absolute;width:118px;right:-20px;top:18px;opacity:.5}.home-orbit span{font-size:36px}.home-copy{position:relative;z-index:1}.home-title{font-size:clamp(35px,10vw,48px);max-width:85%}.home-sub{max-width:85%}.home-stats{gap:8px}.home-stat{padding:13px 12px}.home-stat strong{font-size:23px}.home-stat span{font-size:9px}.home-quick{gap:9px}.home-quick .card{padding:12px;gap:9px}.home-quick .quick-icon{width:36px;height:36px}nav{bottom:9px;width:calc(100% - 16px);border-radius:17px}nav button{min-width:0;font-size:10px;padding:0 2px}}
+@media(max-width:370px){nav button{font-size:9px}.home-stats{grid-template-columns:1fr 1fr}.home-stat:last-child{grid-column:span 2}}
+
 </style>
 </head>
 <body>
@@ -212,17 +282,26 @@ function fiche(){
   return h;
 }
 function accueil(){
-  var pid=st.plan[tK],ps=pid&&SS(pid),n=Object.keys(st.log).filter(function(k){return k.slice(0,7)==tK.slice(0,7)}).length,h='<div class="mut" style="text-transform:capitalize">'+fd(tK)+'</div><h1>Ta séance du jour</h1>';
-  if(st.run)h+='<div class="col"><div class="name">Séance en cours</div><button class="btn" data-tab="run">Reprendre</button></div>';
-  else if(ps)h+='<div class="col"><div class="mut">Prévue aujourd’hui</div><div class="name">'+esc(ps.name)+'</div><div class="mut">'+nl(ps.items)+'</div><button class="btn" data-start="'+ps.id+'">Commencer</button></div>';
-  else if(st.S.length)h+='<div class="col"><div class="name">Choisis ta séance</div><div class="mut">Tu as '+st.S.length+' séance'+(st.S.length>1?'s':'')+' enregistrée'+(st.S.length>1?'s':'')+'.</div><button class="btn" data-tab="seance">Mes séances</button></div>';
-  else h+='<div class="col"><div class="name">Aucune séance pour l’instant</div><div class="mut">Choisis une séance conseillée ou ajoute des machines depuis le catalogue.</div><button class="btn" data-tab="machines">Voir les machines</button></div>';
-  if(st.log[tK]&&!st.run)h+='<div class="col">Séance déjà faite aujourd’hui, bravo !</div>';
-  h+=sub("Mon objectif")+'<div class="chips">';
+  var pid=st.plan[tK],ps=pid&&SS(pid),month=Object.keys(st.log).filter(function(k){return k.slice(0,7)==tK.slice(0,7)}).length,total=Object.keys(st.log).length;
+  var title=st.run?'Ta séance continue.':(ps?'Prêt à passer à l’action ?':'Chaque séance compte.');
+  var desc=st.run?'Reprends là où tu en étais et avance à ton rythme.':(ps?'Ta prochaine séance est déjà planifiée. Il ne reste qu’à commencer.':'Construis ton entraînement, choisis tes machines et lance-toi.');
+  var action=st.run?'<button class="btn" data-tab="run">Reprendre ma séance →</button>':(ps?'<button class="btn" data-start="'+ps.id+'">Lancer ma séance →</button>':'<button class="btn" data-tab="machines">Découvrir les machines →</button>');
+  var d=new Date(tK+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+  var h='<div class="home-top"><div class="home-date">'+esc(d)+'</div><div class="home-eyebrow">Ton espace entraînement</div></div>';
+  h+='<section class="home-hero"><div class="home-copy"><div class="home-eyebrow">Focus · régularité · progression</div><h1 class="home-title">'+title.replace('compte.','<em>compte.</em>').replace('action ?','<em>action ?</em>')+'</h1><div class="home-sub">'+desc+'</div>'+action+'</div><div class="home-orbit" aria-hidden="true"><span>GO</span></div></section>';
+  h+='<section class="home-stats"><div class="home-stat"><strong>'+month+'</strong><span>Ce mois-ci</span></div><div class="home-stat"><strong>'+total+'</strong><span>Séances au total</span></div><div class="home-stat"><strong>'+st.S.length+'</strong><span>Programmes créés</span></div></section>';
+  if(st.log[tK]&&!st.run)h+='<div class="home-note"><b>Bien joué !</b> Tu as déjà enregistré une séance aujourd’hui. La régularité se construit un jour après l’autre.</div>';
+  h+='<div class="home-section-head"><h2>Ton espace, tes règles</h2></div><section class="home-quick">';
+  h+='<button class="card" data-tab="machines"><span class="quick-icon">⌕</span><span class="grow"><span class="name">Catalogue machines</span><span class="mut">Trouve ton prochain exercice</span></span></button>';
+  h+='<button class="card" data-tab="seance"><span class="quick-icon">↗</span><span class="grow"><span class="name">Mes séances</span><span class="mut">Compose ton entraînement</span></span></button>';
+  h+='<button class="card" data-tab="calendrier"><span class="quick-icon">▦</span><span class="grow"><span class="name">Calendrier</span><span class="mut">Organise ta semaine</span></span></button>';
+  h+='<button class="card" data-tab="suivi"><span class="quick-icon">⌁</span><span class="grow"><span class="name">Ma progression</span><span class="mut">Retrouve ton historique</span></span></button></section>';
+  h+='<div class="home-section-head"><h2>Choisis ton objectif</h2></div><div class="chips">';
   Object.keys(OB).forEach(function(k){h+='<button class="chip" data-obj="'+k+'" aria-pressed="'+(k==st.obj)+'">'+OB[k][0]+'</button>'});
-  h+='</div>'+sub("Séances conseillées");
-  PRE.forEach(function(p,i){h+='<div class="card"><div class="grow"><div class="name">'+p[0]+'</div><div class="mut">'+p[1].length+' machines</div></div><button class="chk" data-pre="'+i+'">Ajouter</button></div>'});
-  return h+'<div class="col">'+kv("Séances ce mois-ci",n)+kv("Séances au total",Object.keys(st.log).length)+'</div>';
+  h+='</div><div class="home-section-head"><h2>Une idée de séance ?</h2><span class="mut">Démarre en un geste</span></div>';
+  PRE.forEach(function(p,i){h+='<div class="card"><div class="grow"><div class="name">'+esc(p[0])+'</div><div class="mut">'+p[1].length+' exercices · programme conseillé</div></div><button class="chk" data-pre="'+i+'">Utiliser</button></div>'});
+  h+='<div class="home-note">Pas besoin d’en faire trop : <b>avance à ton rythme</b>, garde une bonne technique et prends le temps de récupérer.</div>';
+  return h;
 }
 function seance(){
   var s=SS(st.sv),h;

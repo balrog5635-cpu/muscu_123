@@ -1,15 +1,15 @@
-MUSCU – VERSION 3
+MUSCU – VERSION 3 PREMIUM
 
 Contenu
 - index.html : application et interface mises à jour
 - machines.js : catalogue des machines
 - manifest.webmanifest, sw.js et icônes : installation PWA et fonctionnement hors ligne
-- dossier image/ : place ici tes photos existantes (WebP, JPG ou PNG)
+- dossier image/ : photos WebP des machines déjà intégrées (tu peux en ajouter d’autres)
 
 Nouveautés
 1. Fiches machines enrichies : schéma anatomique stylisé, muscles sollicités, installation, exécution et erreurs fréquentes.
 2. Sauvegarde automatique locale : une copie miroir des séances, favoris, historique, planning et préférences est conservée dans le stockage du navigateur.
-3. Finitions visuelles : thème sombre premium, cartes retravaillées, accents orange et navigation affinée.
+3. Refonte visuelle premium : interface sombre énergique, accent vert électrique, accueil simplifié, cartes aérées et navigation flottante. Les logos et icônes d’origine sont conservés sans modification.
 
 Installation
 1. Décompresse le ZIP dans un nouveau dossier.
