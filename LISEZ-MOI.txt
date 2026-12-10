@@ -1,4 +1,4 @@
-MUSCU V3 PREMIUM — MISE À JOUR SÉANCES & CALENDRIER
+MUSCU V3 PREMIUM — VERSION 3.1
 
 Ouvrir index.html ou publier l'ensemble du dossier sur GitHub Pages.
 
@@ -9,7 +9,20 @@ Nouveautés :
 - Calendrier mensuel repensé : navigation entre les mois, bouton Aujourd'hui, repères visuels pour les séances terminées et planifiées, détail du jour sélectionné et planification rapide.
 - Le cache hors ligne a été versionné pour forcer le chargement de cette mise à jour.
 
-Les logos/icônes d'origine et les fonctions existantes sont conservés.
+Les logos/icônes d’origine sont conservés à l’identique. Les fonctions existantes restent disponibles.
 Les données locales (séances, favoris, historique et planning) restent stockées dans le navigateur.
 
 Fichiers à publier ensemble : index.html, machines.js, manifest.webmanifest, sw.js, icon-180.png, icon-192.png et dossier image/.
+
+
+NOUVEAUTÉS — VERSION 3.1
+- Historique détaillé et records personnels par machine.
+- Notes personnelles sauvegardées localement.
+- Alternatives de machines dans chaque fiche.
+- Carte musculaire filtrable et recherche étendue dans le catalogue.
+- Repos ajustable (+/- 15 secondes), vibration et signal sonore en fin de repos.
+- Catalogue enrichi de 20 machines supplémentaires.
+- Cache hors ligne étendu aux images du catalogue et stratégie de mise à jour de l'application.
+- Les données existantes (séances, favoris, calendrier, suivi) sont conservées. Les notes sont stockées dans muscu_notes_v1.
+
+IMPORTANT : les charges, répétitions et conseils restent des repères indicatifs. Adapte les exercices à ton niveau et demande conseil à un encadrant si nécessaire.

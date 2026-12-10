@@ -206,6 +206,12 @@ nav button[aria-current="page"]{background:var(--acc);color:#11150b;box-shadow:0
 .plan-option b{font-size:19px;color:#d7ff45}
 @media(max-width:420px){main{padding-left:16px;padding-right:16px}.calendar-panel{padding:11px}.cal-premium{gap:3px}.day-premium{min-height:42px;border-radius:10px}.calendar-summary>div{padding:11px 8px}.calendar-summary strong{font-size:22px}.session-intro .btn{font-size:12px;padding:0 11px}}
 
+
+/* Fonctions utiles : historique, carte musculaire, notes, alternatives et repos */
+.muscle-map-box,.detail-section{background:linear-gradient(145deg,#192126,#11171a);border:1px solid #2b373d;border-radius:18px;padding:16px}
+.muscle-map-head{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}.muscle-map-figure{height:142px;display:flex;justify-content:center;align-items:center;margin:-2px 0 10px}.muscle-map-figure .anatomy{height:138px;width:auto;max-width:100%;opacity:.9}.muscle-map{display:flex;flex-wrap:wrap;gap:8px}.muscle-zone{border:1px solid #34434a;border-radius:999px;background:#1a2429;color:#dce4df;padding:10px 13px;font:700 12px inherit;display:flex;align-items:center;gap:7px}.muscle-zone[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#10150a}.muscle-dot{width:8px;height:8px;border-radius:50%;background:#ff986a}.catalogue-count{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.exercise-note{width:100%;min-height:110px;padding:13px;border:1px solid #344047;border-radius:13px;background:#11171a;color:var(--ink);font:14px/1.5 inherit;resize:vertical}.history-line{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px solid #303a40;font-size:13px}.history-line:last-child{border:0}.history-line span{color:var(--mut)}.record-highlight{display:flex;align-items:center;gap:13px}.record-highlight strong{font-size:32px;color:var(--acc);letter-spacing:-.05em}.record-highlight span{font-size:12px;color:var(--mut)}.alternative-row{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#141c20;border:1px solid #303b41;border-radius:13px;padding:12px;color:var(--ink);width:100%;margin-top:7px}.alternative-row span{display:flex;flex-direction:column;gap:4px}.alternative-row small{color:var(--mut)}.alternative-row strong{color:var(--acc);font-size:12px;white-space:nowrap}.timer-card{text-align:center;background:radial-gradient(circle at 50% 0%,rgba(215,255,69,.12),transparent 65%),#151c20}.timer-value{font-size:clamp(48px,12vw,66px);font-weight:900;letter-spacing:-.06em;color:var(--acc);font-variant-numeric:tabular-nums}.timer-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.timer-actions .btn{min-height:44px;font-size:13px;padding:0 13px}.session-history-badge{color:var(--acc);font-size:11px;font-weight:800}
+
 </style>
 </head>
 <body>
@@ -257,7 +263,7 @@ function nid(){return "s"+Date.now().toString(36)+Math.floor(Math.random()*99)}
   }catch(e){}
 })();
 var tK=key(new Date()),pf=ld("prof2",{});
-var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,smode:"mine",calOffset:0,addm:{id:"",name:"",w:"",s:3,r:10}};
+var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,smode:"mine",calOffset:0,notes:ld("muscu_notes_v1",{}),qmode:"all",muscleMap:false,addm:{id:"",name:"",w:"",s:3,r:10}};
 function arr(k){var v=ld(k,[]);return (Array.isArray(v)?v:[]).filter(function(n){return typeof n=="string"&&ex(n)})}
 st.fav=arr("fav2");st.log=ld("log2",{});st.plan=ld("plan2",{});st.run=ld("run2",null);
 if(st.run&&!Array.isArray(st.run.items))st.run=null;
@@ -271,7 +277,7 @@ if(!sv){var old=arr("seance2");if(old.length)st.S=[{id:"s1",name:"Ma séance",it
 st.S.forEach(function(x){x.items=x.items.filter(function(i){return i&&ex(i.n)})});
 function save(){
   try{
-    var data={seances3:st.S,fav2:st.fav,log2:st.log,plan2:st.plan,run2:st.run,prof2:{obj:st.obj}};
+    var data={seances3:st.S,fav2:st.fav,log2:st.log,plan2:st.plan,run2:st.run,prof2:{obj:st.obj},muscu_notes_v1:st.notes};
     Object.keys(data).forEach(function(k){localStorage.setItem(k,JSON.stringify(data[k]))});
     // Copie miroir automatique sur le même navigateur et le même appareil.
     localStorage.setItem("muscu_auto_backup_v1",JSON.stringify({savedAt:new Date().toISOString(),data:data}));
@@ -286,11 +292,11 @@ function row2(a,b,c){return '<div class="card"><div class="grow"><div class="nam
 function sub(t){return '<div class="mut" style="font-weight:600;margin-top:6px">'+t+'</div>'}
 function setAdd(n){var m=mk(n);st.addm={id:st.sv||(st.S.length?st.S[0].id:"new"),name:"",w:m.w,s:m.s,r:m.r}}
 function list(){
-  var q=st.q.toLowerCase(),h='<h1>Machines</h1><label>Rechercher<input id="q" type="search" placeholder="Presse, tirage, curl…" value="'+esc(st.q)+'"></label><div class="chips">';
+  var q=st.q.toLowerCase(),h='<h1>Machines</h1><label>Recherche avancée · nom, muscle, mouvement ou conseil<input id="q" type="search" placeholder="Ex. dorsaux, tirage, posture…" value="'+esc(st.q)+'"></label><div class="chips">';
   G.forEach(function(x){h+='<button class="chip" data-g="'+x+'" aria-pressed="'+(x==st.g)+'">'+x+'</button>'});
-  h+='</div>';var n=0;
+  h+='</div><div class="muscle-map-box"><div class="muscle-map-head"><b>Carte des muscles</b><span class="mut">Choisis une zone pour filtrer les machines</span></div><div class="muscle-map-figure">'+anatomySvg('')+'</div><div class="muscle-map">'+['Jambes','Dos','Pectoraux','Épaules','Bras','Abdos','Cardio'].map(function(x){return '<button class="muscle-zone" data-g="'+x+'" aria-pressed="'+(st.g==x)+'"><span class="muscle-dot"></span>'+x+'</button>'}).join('')+'</div></div><div class="catalogue-count">'+M.length+' machines au catalogue</div>';var n=0;
   M.forEach(function(m){
-    if((st.g=="Favoris"?st.fav.indexOf(m[0])<0:(st.g!="Tous"&&m[1]!=st.g))||(q&&(m[0]+" "+m[2]).toLowerCase().indexOf(q)<0))return;n++;
+    if((st.g=="Favoris"?st.fav.indexOf(m[0])<0:(st.g!="Tous"&&m[1]!=st.g))||(q&&(m.join(" ").toLowerCase().indexOf(q)<0)))return;n++;
     h+='<button class="card" data-open="'+m[0]+'">'+th(m[0])+'<div class="grow"><div class="name">'+m[0]+(st.fav.indexOf(m[0])>=0?' ★':'')+'</div><div class="mut">'+m[2]+'</div></div><div class="right">'+R(m)[0]+'<div class="mut">'+m[5]+'</div></div></button>'});
   if(!n)h+='<p class="mut">'+(st.g=="Favoris"?"Aucun favori pour l’instant.":"Aucune machine ne correspond.")+'</p>';
   return h+'<p class="mut">Séries, répétitions et poids sont des repères indicatifs, à adapter à ton niveau.</p>';
@@ -347,8 +353,15 @@ function machineDetail(m){
  '<div class="safety-note"><strong>Conseil de sécurité :</strong> les indications sont générales et ne remplacent pas la démonstration d’un coach. Demande de l’aide pour régler une machine, commence léger, ne cherche pas à soulever lourd et arrête si tu ressens une douleur.</div>';
 }
 function fiche(){
-  var m=g(st.open),r=R(m),f=st.fav.indexOf(m[0])>=0,a=st.addm,h='<button class="link" data-back="1">← Retour aux machines</button>'+machineDetail(m)+'<button class="link" data-fav="'+m[0]+'">'+(f?'★ Retirer des favoris':'☆ Ajouter aux favoris')+'</button><div class="col">'+kv("Séries indicatives",r[0])+kv("Repos indicatif",r[1])+'</div>';
+  var m=g(st.open),group=m[1],muscles=m[2],r=R(m),f=st.fav.indexOf(m[0])>=0,a=st.addm,h='<button class="link" data-back="1">← Retour aux machines</button>'+machineDetail(m)+'<button class="link" data-fav="'+m[0]+'">'+(f?'★ Retirer des favoris':'☆ Ajouter aux favoris')+'</button><div class="col">'+kv("Séries indicatives",r[0])+kv("Repos indicatif",r[1])+'</div>';
   if(st.msg)h+='<div class="col" role="status">'+st.msg+'</div>';
+  var hist=[];Object.keys(st.log).sort().forEach(function(day){(st.log[day]||[]).forEach(function(it){if(it.n===m[0])hist.push({day:day,s:it.s})})});
+  var best=0,bestDay="";hist.forEach(function(x){var v=Math.max.apply(null,x.s.map(function(z){return +z[0]||0}).concat([0]));if(v>best){best=v;bestDay=x.day}});
+  h+='<section class="detail-section"><h2>Historique détaillé</h2>'+(hist.length?hist.slice().reverse().map(function(x){return '<div class="history-line"><b>'+fd(x.day)+'</b><span>'+x.s.map(function(z,i){return 'S'+(i+1)+' · '+z[0]+' kg × '+z[1]}).join(' · ')+'</span></div>'}).join(''):'<p>Aucune séance enregistrée pour cette machine. Les séries apparaîtront ici après tes entraînements.</p>')+'</section>';
+  h+='<section class="detail-section"><h2>Record personnel automatique</h2><div class="record-highlight"><strong>'+(best?best+' kg':'—')+'</strong><span>'+(best?'Meilleure charge enregistrée · '+fd(bestDay):'Ton record apparaîtra après une séance enregistrée')+'</span></div></section>';
+  h+='<section class="detail-section"><h2>Mes notes</h2><textarea class="exercise-note" data-note="'+esc(m[0])+'" placeholder="Réglage du siège, sensations, repères personnels…">'+esc(st.notes[m[0]]||'')+'</textarea><p class="mut">Enregistrées automatiquement sur cet appareil.</p></section>';
+  var alternatives=M.filter(function(x){return x[0]!==m[0]&&(x[1]===group||x[2].toLowerCase().split(', ').some(function(w){return muscles.toLowerCase().indexOf(w)>=0}))}).slice(0,8);
+  h+='<section class="detail-section"><h2>Machines alternatives</h2><p>Si cette machine est occupée ou indisponible, voici des exercices proches.</p>'+(alternatives.length?alternatives.map(function(x){return '<button class="alternative-row" data-open="'+esc(x[0])+'"><span><b>'+esc(x[0])+'</b><small>'+esc(x[2])+'</small></span><strong>Voir →</strong></button>'}).join(''):'<p>Aucune alternative trouvée.</p>')+'</section>';
   h+='<div class="col"><div class="name">Ajouter à une séance</div><label>Séance<select id="sl">';
   st.S.forEach(function(x){h+='<option value="'+x.id+'"'+(a.id==x.id?' selected':'')+'>'+esc(x.name)+'</option>'});
   h+='<option value="new"'+(a.id=="new"||!st.S.length?' selected':'')+'>+ Nouvelle séance</option></select></label>';
@@ -407,7 +420,7 @@ function startRun(id){
 function runView(){
   var r=st.run;if(!r)return seance();
   var it=r.items[r.k],n=r.items.length,h='<div class="mut">Machine '+(r.k+1)+' sur '+n+'</div><h1>'+it.n+'</h1><div class="mut">Repos conseillé : '+R(g(it.n))[1]+'</div>';
-  if(st.tm)h+='<div class="col" role="timer"><div class="mut">Repos en cours</div><div style="font-size:34px;font-weight:700" id="tm">'+mmss(Math.max(0,Math.ceil((st.tm.end-Date.now())/1000)))+'</div><button class="btn alt" data-skip="1">Passer le repos</button></div>';
+  if(st.tm)h+='<div class="col timer-card" role="timer"><div class="mut">Repos intelligent · '+(st.tm.label||'récupération')+'</div><div class="timer-value" id="tm">'+mmss(Math.max(0,Math.ceil((st.tm.end-Date.now())/1000)))+'</div><div class="timer-actions"><button class="btn alt" data-tadjust="-15">−15 s</button><button class="btn alt" data-tadjust="15">+15 s</button><button class="btn" data-skip="1">Terminer le repos</button></div></div>'; 
   it.s.forEach(function(s,i){h+='<div class="card set"><div class="name">S'+(i+1)+'</div><label class="sm">kg<input type="number" inputmode="decimal" min="0" step="0.5" data-w="'+i+'" value="'+esc(s.w)+'"></label><label class="sm">reps<input type="number" inputmode="numeric" min="0" data-r="'+i+'" value="'+esc(s.r)+'"></label><button class="chk" data-done="'+i+'" aria-pressed="'+s.d+'">Fait</button></div>'});
   return h+'<div style="display:flex;gap:10px">'+(r.k>0?'<button class="btn alt grow" data-prev="1">← Précédente</button>':'')+(r.k<n-1?'<button class="btn grow" data-next="1">Suivante →</button>':'<button class="btn grow" data-finish="1">Terminer la séance</button>')+'</div><button class="link" data-quit="1">Abandonner la séance</button>';
 }
@@ -483,6 +496,7 @@ function draw(){
 }
 document.addEventListener("input",function(e){
   var t=e.target,d=t.dataset,s=SS(st.sv);
+  if(d.note){st.notes[d.note]=t.value;save();return}
   if(d.a!==undefined){st.addm[d.a]=t.value;return}
   if(d.sname!==undefined&&s){s.name=t.value;save();return}
   if(s){var k=d.iw!==undefined?"iw":d.is!==undefined?"is":d.ir!==undefined?"ir":"";if(k){s.items[+d[k]][k.charAt(1)]=t.value;save();return}}
@@ -514,11 +528,12 @@ document.addEventListener("click",function(e){
   else if(d.sdel)st.cd=d.sdel;
   else if(d.sdelok){st.S=st.S.filter(function(x){return x.id!=d.sdelok});st.sv="";st.cd=""}
   else if(d.start)startRun(d.start);
-  else if(d.done!==undefined){var it2=st.run.items[st.run.k],s3=it2.s[+d.done];s3.d=!s3.d;if(s3.d){var sec=parseInt(R(g(it2.n))[1])||0;st.tm=sec?{end:Date.now()+sec*1000}:null}}
+  else if(d.done!==undefined){var it2=st.run.items[st.run.k],s3=it2.s[+d.done];s3.d=!s3.d;if(s3.d){var sec=parseInt(R(g(it2.n))[1])||0;st.tm=sec?{end:Date.now()+sec*1000,label:it2.n}:null}}
   else if(d.prev)st.run.k--;
   else if(d.next)st.run.k++;
   else if(d.finish)finish();
   else if(d.skip)st.tm=null;
+  else if(d.tadjust&&st.tm){st.tm.end=Math.max(Date.now(),st.tm.end+(+d.tadjust)*1000)}
   else if(d.quit){st.run=null;st.tm=null;st.tab="seance"}
   else if(d.cm)st.cm=d.cm;
   else if(d.calprev){st.calOffset--;var cd=new Date();cd.setDate(1);cd.setMonth(cd.getMonth()+st.calOffset);st.sel=key(cd)}
@@ -533,7 +548,7 @@ document.addEventListener("click",function(e){
 setInterval(function(){
   if(!st.tm||st.tab!="run")return;
   var r=Math.ceil((st.tm.end-Date.now())/1000);
-  if(r<=0){st.tm=null;try{if(navigator.vibrate)navigator.vibrate([200,100,200])}catch(e){}draw();return}
+  if(r<=0){st.tm=null;try{if(navigator.vibrate)navigator.vibrate([200,100,200]);var AC=window.AudioContext||window.webkitAudioContext;if(AC){var ac=new AC(),o=ac.createOscillator(),gain=ac.createGain();o.connect(gain);gain.connect(ac.destination);o.frequency.value=880;gain.gain.value=.12;o.start();o.stop(ac.currentTime+.22);}}catch(e){}draw();return}
   var el=document.getElementById("tm");if(el)el.textContent=mmss(r);
 },500);
 draw();
