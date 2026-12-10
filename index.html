@@ -72,11 +72,27 @@ nav button[aria-current="page"]{color:#ff986a}
 .backup-dot{width:9px;height:9px;border-radius:50%;background:#65c98a;flex:none;margin-top:5px;box-shadow:0 0 10px #65c98a66}
 @media(max-width:390px){.detail-hero{grid-template-columns:105px 1fr}.detail-title{font-size:21px}}
 
+
+/* Muscu V4 – nouveaux espaces */
+.main-nav{overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+.main-nav::-webkit-scrollbar{display:none}
+.main-nav button{flex:0 0 auto;min-width:76px;padding:0 9px;font-size:12px}
+.v4-hero{background:linear-gradient(135deg,#30221c,#1c2024 70%);border:1px solid #554033;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.v4-pill{display:inline-flex;align-items:center;gap:6px;color:#ffad82;font-size:12px;font-weight:700;letter-spacing:.04em}
+.v4-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.v4-tile{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;min-height:110px;display:flex;flex-direction:column;gap:7px}
+.v4-tile strong{font-size:15px}.v4-tile span{font-size:12px;color:var(--mut);line-height:1.4}
+.v4-input{width:100%;min-width:0}.v4-small{font-size:12px;color:var(--mut);line-height:1.45}
+.v4-equip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.v4-equip input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.v4-chat{background:#20252a;border:1px solid #343b42;border-radius:15px;padding:13px;line-height:1.5;font-size:14px}
+.v4-chat.user{border-color:#75452f;background:#2b211d}
+@media(max-width:390px){.main-nav button{min-width:70px;font-size:11px;padding:0 6px}.v4-grid{gap:8px}.v4-tile{padding:11px}}
 </style>
 </head>
 <body>
 <main id="app"></main>
-<nav><button data-tab="accueil">Accueil</button><button data-tab="machines">Machines</button><button data-tab="seance">Ma séance</button><button data-tab="calendrier">Calendrier</button><button data-tab="suivi">Suivi</button></nav>
+<nav class="main-nav"><button data-tab="accueil">Accueil</button><button data-tab="machines">Machines</button><button data-tab="seance">Séances</button><button data-tab="salles">Mes salles</button><button data-tab="quotidien">Quotidien</button><button data-tab="coach">Coach</button><button data-tab="calendrier">Calendrier</button><button data-tab="suivi">Suivi</button></nav>
 <script src="machines.js"></script>
 <script>
 var G=["Tous","Favoris","Jambes","Dos","Pectoraux","Épaules","Bras","Abdos","Cardio"];
@@ -113,6 +129,41 @@ function nid(){return "s"+Date.now().toString(36)+Math.floor(Math.random()*99)}
 })();
 var tK=key(new Date()),pf=ld("prof2",{});
 var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,addm:{id:"",name:"",w:"",s:3,r:10}};
+// Données V4 : indépendantes des anciennes clés pour préserver la compatibilité.
+st.rooms=ld("muscu_rooms_v1",[{id:"room_home",name:"Ma salle",items:[]}]);
+st.activeRoom=localStorage.getItem("muscu_active_room_v1")||st.rooms[0].id;
+st.water=ld("muscu_water_v1",{});st.outdoor=ld("muscu_outdoor_v1",[]);st.chat=ld("muscu_coach_chat_v1",[]);
+st.v4={roomName:"",customEquip:"",waterMl:"250",activity:"Marche",duration:"",distance:"",notes:"",question:""};
+function saveV4(){try{localStorage.setItem("muscu_rooms_v1",JSON.stringify(st.rooms));localStorage.setItem("muscu_active_room_v1",st.activeRoom);localStorage.setItem("muscu_water_v1",JSON.stringify(st.water));localStorage.setItem("muscu_outdoor_v1",JSON.stringify(st.outdoor));localStorage.setItem("muscu_coach_chat_v1",JSON.stringify(st.chat));}catch(e){st.backupError=true}}
+function activeRoom(){return st.rooms.find(function(x){return x.id===st.activeRoom})||st.rooms[0]}
+function roomItems(){var r=activeRoom();return r?r.items:[]}
+function v4rooms(){var h='<h1>Mes salles</h1><p class="mut">Crée plusieurs lieux d’entraînement et coche le matériel réellement disponible dans chacun.</p>';
+ st.rooms.forEach(function(r){h+='<div class="col"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><div><div class="name">'+esc(r.name)+'</div><div class="mut">'+r.items.length+' équipement(s)</div></div><button class="chk" data-roomactive="'+r.id+'" aria-pressed="'+(r.id===st.activeRoom)+'">'+(r.id===st.activeRoom?'Active':'Choisir')+'</button></div>'+(r.id!==st.rooms[0].id?'<button class="link" data-roomdel="'+r.id+'">Supprimer cette salle</button>':'')+'</div>'});
+ h+='<div class="col"><div class="name">Créer une salle</div><label>Nom de la salle<input class="v4-input" data-v4="roomName" placeholder="Ex. Salle à domicile" value="'+esc(st.v4.roomName)+'"></label><button class="btn" data-roomcreate="1">Créer la salle</button></div>';
+ var r=activeRoom();if(!r)return h;
+ h+='<div class="col"><div class="name">Équipements disponibles · '+esc(r.name)+'</div><div class="v4-small">Sélectionne les machines que tu peux utiliser. Cette liste servira au coach pour adapter ses suggestions.</div>';
+ M.forEach(function(m){var yes=r.items.indexOf(m[0])>=0;h+='<label class="v4-equip"><span>'+esc(m[0])+'<span class="v4-small" style="display:block">'+esc(m[1])+' · '+esc(m[2])+'</span></span><input type="checkbox" data-equip="'+esc(m[0])+'" '+(yes?'checked':'')+'></label>'});
+ h+='<label>Autre matériel (ex. haltères, tapis, élastiques)<input class="v4-input" data-v4="customEquip" placeholder="Nom du matériel" value="'+esc(st.v4.customEquip)+'"></label><button class="btn alt" data-custom-equip="1">Ajouter ce matériel</button></div>';
+ return h;
+}
+function v4daily(){var today=st.water[tK]||0,goal=2000,pct=Math.min(100,Math.round(today/goal*100));var h='<h1>Mon quotidien</h1><div class="col"><div class="name">Hydratation</div><div class="kv"><span class="mut">Eau enregistrée aujourd’hui</span><strong>'+today+' ml</strong></div><div style="height:10px;background:var(--line);border-radius:9px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--acc);border-radius:9px"></div></div><div class="v4-small">Repère visuel modifiable selon tes besoins : ce n’est pas un objectif médical universel.</div><div class="chips">'+[150,250,330,500].map(function(x){return '<button class="chip" data-water="'+x+'">+'+x+' ml</button>'}).join('')+'</div><label>Autre quantité (ml)<input type="number" min="1" max="3000" data-v4="waterMl" value="'+esc(st.v4.waterMl)+'"></label><button class="btn alt" data-watercustom="1">Ajouter la quantité</button><button class="link" data-waterreset="1">Réinitialiser la journée</button></div>';
+ h+='<div class="col"><div class="name">Entraînement extérieur</div><label>Activité<select data-v4="activity">'+['Marche','Course','Vélo','Natation','Randonnée','Sport collectif','Autre'].map(function(x){return '<option '+(st.v4.activity===x?'selected':'')+'>'+x+'</option>'}).join('')+'</select></label><div class="v4-grid"><label>Durée (min)<input type="number" min="1" data-v4="duration" value="'+esc(st.v4.duration)+'"></label><label>Distance (km)<input type="number" min="0" step="0.1" data-v4="distance" value="'+esc(st.v4.distance)+'"></label></div><label>Notes (facultatif)<input data-v4="notes" value="'+esc(st.v4.notes)+'" placeholder="Comment tu t’es senti ?"></label><button class="btn" data-outdooradd="1">Enregistrer l’activité</button></div>';
+ h+='<div class="col"><div class="name">Activités récentes</div>';
+ var items=st.outdoor.slice().reverse().slice(0,12);if(!items.length)h+='<div class="mut">Aucune activité extérieure enregistrée.</div>';items.forEach(function(x){h+=row2(esc(x.activity),fd(x.date)+' · '+x.duration+' min'+(x.distance?' · '+x.distance+' km':''), '');if(x.notes)h+='<div class="v4-small">'+esc(x.notes)+'</div>'});return h+'</div>';
+}
+function coachReply(q){var r=activeRoom(),available=r?r.items:[],low=q.toLowerCase();if(/salle|machine|équipement/.test(low))return r?'Ta salle active est « '+r.name+' ». Tu as sélectionné '+available.length+' équipement(s). Tu peux modifier cette liste dans Mes salles.':'Crée une salle et sélectionne tes équipements pour que je puisse adapter les idées de séances.';
+ if(/séance|entrain|entraîn|programme/.test(low)){if(available.length){var picks=available.slice(0,4);return 'Voici une idée simple à adapter : choisis 2 à 4 exercices parmi ton matériel disponible ('+picks.join(', ')+'). Commence tranquillement, privilégie une bonne technique et prévois du repos. Je peux affiner si tu précises le temps disponible et la zone que tu souhaites travailler.'}return 'Pour proposer une séance adaptée, commence par créer ta salle et cocher les équipements disponibles. Tu peux aussi noter une activité extérieure dans Mon quotidien.'}
+ if(/eau|hydrat/.test(low))return 'Tu peux noter tes prises d’eau dans Mon quotidien. Bois régulièrement selon ta soif, la chaleur et ton activité ; les besoins varient d’une personne à l’autre.';
+ if(/repos|fatigu/.test(low))return 'Le repos fait partie de l’entraînement. Si tu es très fatigué ou ressens une douleur, allège ou reporte la séance. La régularité et une technique confortable comptent davantage que forcer.';
+ return 'Je suis ton mini-coach Muscu. Je peux t’aider à organiser une séance, retrouver les équipements de ta salle ou suivre tes activités. Pour des conseils plus précis, indique ton objectif et le matériel dont tu disposes.';
+}
+function v4coach(){var h='<h1>Coach Muscu</h1><div class="v4-hero"><span class="v4-pill">● MINI-COACH · MODE LOCAL</span><div style="font-size:22px;font-weight:800">On avance à ton rythme.</div><div class="v4-small">Je m’appuie sur tes équipements sélectionnés et tes activités pour te donner des repères simples.</div><div class="v4-small">Salle active : <strong>'+esc((activeRoom()||{}).name||'Aucune')+'</strong> · '+roomItems().length+' équipement(s)</div></div>';
+ h+='<div class="chips"><button class="chip" data-coachquick="Propose-moi une séance avec mon matériel">Séance adaptée</button><button class="chip" data-coachquick="Quels équipements sont dans ma salle ?">Ma salle</button><button class="chip" data-coachquick="Comment organiser mon repos ?">Récupération</button></div>';
+ st.chat.slice(-12).forEach(function(m){h+='<div class="v4-chat '+(m.role==='user'?'user':'')+'"><strong>'+(m.role==='user'?'Toi':'Coach')+'</strong><div>'+esc(m.text)+'</div></div>'});
+ h+='<label>Ton message<textarea data-v4="question" rows="3" placeholder="Ex. Propose-moi une séance avec les machines de ma salle…">'+esc(st.v4.question)+'</textarea></label><button class="btn" data-coachsend="1">Envoyer au coach</button><div class="v4-small">Cette première version fonctionne sans connexion : c’est un assistant local à réponses guidées, pas encore une IA générative connectée. Ses conseils restent généraux et ne remplacent pas un coach qualifié.</div>';return h;
+}
+function v4home(){var r=activeRoom(),water=st.water[tK]||0,acts=st.outdoor.filter(function(x){return x.date===tK}).length;return '<div class="v4-hero"><span class="v4-pill">MUSCU · TON ESPACE SPORTIF</span><div style="font-size:25px;font-weight:850">Ton tableau de bord</div><div class="v4-small">Entraînements, habitudes et progression au même endroit.</div><button class="btn" data-tab="coach">Parler au mini-coach</button></div><div class="v4-grid"><button class="v4-tile" data-tab="salles"><strong>🏋️ Mes salles</strong><span>'+(r?esc(r.name)+' · '+r.items.length+' équipements':'Configure ta salle')+'</span></button><button class="v4-tile" data-tab="quotidien"><strong>💧 Hydratation</strong><span>'+water+' ml enregistrés aujourd’hui</span></button><button class="v4-tile" data-tab="quotidien"><strong>🚴 Activités extérieures</strong><span>'+acts+' activité(s) aujourd’hui</span></button><button class="v4-tile" data-tab="coach"><strong>✨ Mini-coach IA</strong><span>Des idées adaptées à ton matériel</span></button></div>'}
+
 function arr(k){var v=ld(k,[]);return (Array.isArray(v)?v:[]).filter(function(n){return typeof n=="string"&&ex(n)})}
 st.fav=arr("fav2");st.log=ld("log2",{});st.plan=ld("plan2",{});st.run=ld("run2",null);
 if(st.run&&!Array.isArray(st.run.items))st.run=null;
@@ -222,7 +273,7 @@ function accueil(){
   Object.keys(OB).forEach(function(k){h+='<button class="chip" data-obj="'+k+'" aria-pressed="'+(k==st.obj)+'">'+OB[k][0]+'</button>'});
   h+='</div>'+sub("Séances conseillées");
   PRE.forEach(function(p,i){h+='<div class="card"><div class="grow"><div class="name">'+p[0]+'</div><div class="mut">'+p[1].length+' machines</div></div><button class="chk" data-pre="'+i+'">Ajouter</button></div>'});
-  return h+'<div class="col">'+kv("Séances ce mois-ci",n)+kv("Séances au total",Object.keys(st.log).length)+'</div>';
+  return v4home()+h+'<div class="col">'+kv("Séances ce mois-ci",n)+kv("Séances au total",Object.keys(st.log).length)+'</div>';
 }
 function seance(){
   var s=SS(st.sv),h;
@@ -306,7 +357,7 @@ function suivi(){
   return h;
 }
 function draw(){
-  var a=document.getElementById("app"),v={accueil:accueil,seance:seance,calendrier:calendrier,suivi:suivi,run:runView};
+  var a=document.getElementById("app"),v={accueil:accueil,seance:seance,calendrier:calendrier,suivi:suivi,run:runView,salles:v4rooms,quotidien:v4daily,coach:v4coach};
   a.innerHTML=st.tab=="machines"?(st.open?fiche():list()):v[st.tab]();
   document.querySelectorAll("nav button").forEach(function(b){if(b.dataset.tab==st.tab)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   var q=document.getElementById("q");
@@ -314,16 +365,27 @@ function draw(){
 }
 document.addEventListener("input",function(e){
   var t=e.target,d=t.dataset,s=SS(st.sv);
+  if(d.v4){st.v4[d.v4]=t.value;return}
   if(d.a!==undefined){st.addm[d.a]=t.value;return}
   if(d.sname!==undefined&&s){s.name=t.value;save();return}
   if(s){var k=d.iw!==undefined?"iw":d.is!==undefined?"is":d.ir!==undefined?"ir":"";if(k){s.items[+d[k]][k.charAt(1)]=t.value;save();return}}
   if(!st.run||(d.w===undefined&&d.r===undefined))return;
   var a=st.run.items[st.run.k].s;if(d.w!==undefined)a[+d.w].w=t.value;else a[+d.r].r=t.value;save();
 });
-document.addEventListener("change",function(e){if(e.target.id=="sl"){st.addm.id=e.target.value;draw()}});
+document.addEventListener("change",function(e){if(e.target.id=="sl"){st.addm.id=e.target.value;draw();return}var d=e.target.dataset;if(d.v4){st.v4[d.v4]=e.target.value;return}if(d.equip){var a=roomItems(),i=a.indexOf(d.equip);if(e.target.checked&&i<0)a.push(d.equip);if(!e.target.checked&&i>=0)a.splice(i,1);saveV4();draw()}});
 document.addEventListener("click",function(e){
   var t=e.target.closest("button");if(!t)return;var d=t.dataset;st.msg=d.addgo?st.msg:"";
-  if(d.tab){st.tab=d.tab;st.open=""}
+  if(d.roomactive){st.activeRoom=d.roomactive;saveV4();draw();return}
+  else if(d.roomcreate){var rn=(st.v4.roomName||"").trim();if(rn){var nr={id:nid(),name:rn,items:[]};st.rooms.push(nr);st.activeRoom=nr.id;st.v4.roomName="";saveV4()}draw();return}
+  else if(d.roomdel){if(st.rooms.length>1){st.rooms=st.rooms.filter(function(x){return x.id!==d.roomdel});if(st.activeRoom===d.roomdel)st.activeRoom=st.rooms[0].id;saveV4()}draw();return}
+  else if(d.customEquip){var ce=(st.v4.customEquip||"").trim();if(ce&&roomItems().indexOf(ce)<0)roomItems().push(ce);st.v4.customEquip="";saveV4();draw();return}
+  else if(d.water){st.water[tK]=(st.water[tK]||0)+(+d.water);saveV4();draw();return}
+  else if(d.watercustom){var wm=Math.round(+st.v4.waterMl);if(wm>0&&wm<=3000)st.water[tK]=(st.water[tK]||0)+wm;saveV4();draw();return}
+  else if(d.waterreset){delete st.water[tK];saveV4();draw();return}
+  else if(d.outdooradd){var dur=Math.round(+st.v4.duration);if(dur>0){st.outdoor.push({id:nid(),date:tK,activity:st.v4.activity||"Autre",duration:dur,distance:st.v4.distance?String(st.v4.distance):"",notes:st.v4.notes||""});st.v4.duration="";st.v4.distance="";st.v4.notes="";saveV4()}draw();return}
+  else if(d.coachquick){st.v4.question=d.coachquick;var answer=coachReply(d.coachquick);st.chat.push({role:"user",text:d.coachquick},{role:"coach",text:answer});st.v4.question="";saveV4();draw();return}
+  else if(d.coachsend){var question=(st.v4.question||"").trim();if(question){st.chat.push({role:"user",text:question},{role:"coach",text:coachReply(question)});st.v4.question="";saveV4()}draw();return}
+  else if(d.tab){st.tab=d.tab;st.open=""}
   else if(d.g)st.g=d.g;
   else if(d.open){st.open=d.open;setAdd(d.open)}
   else if(d.back)st.open="";
@@ -355,7 +417,7 @@ document.addEventListener("click",function(e){
   else if(d.plan)st.plan[st.sel]=d.plan;
   else if(d.unplan)delete st.plan[st.sel];
   else return;
-  save();draw();if(!d.day&&!d.cm&&d.done===undefined&&!d.skip&&!d.addgo&&!d.g)window.scrollTo(0,0);
+  save();saveV4();draw();if(!d.day&&!d.cm&&d.done===undefined&&!d.skip&&!d.addgo&&!d.g)window.scrollTo(0,0);
 });
 setInterval(function(){
   if(!st.tm||st.tab!="run")return;
@@ -364,7 +426,7 @@ setInterval(function(){
   var el=document.getElementById("tm");if(el)el.textContent=mmss(r);
 },500);
 draw();
-save();
+save();saveV4();
 window.addEventListener("pagehide",function(){save()});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>

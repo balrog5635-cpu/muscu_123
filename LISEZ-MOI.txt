@@ -1,20 +1,22 @@
-MUSCU – VERSION 3
+MUSCU V4 – TABLEAU DE BORD ET ESPACES SPORTIFS
 
 Contenu
-- index.html : application et interface mises à jour
-- machines.js : catalogue des machines
-- manifest.webmanifest, sw.js et icônes : installation PWA et fonctionnement hors ligne
-- dossier image/ : place ici tes photos existantes (WebP, JPG ou PNG)
+- index.html : application complète
+- machines.js : catalogue de machines existant
+- manifest.webmanifest, sw.js et icônes : installation PWA et cache hors ligne
 
-Nouveautés
-1. Fiches machines enrichies : schéma anatomique stylisé, muscles sollicités, installation, exécution et erreurs fréquentes.
-2. Sauvegarde automatique locale : une copie miroir des séances, favoris, historique, planning et préférences est conservée dans le stockage du navigateur.
-3. Finitions visuelles : thème sombre premium, cartes retravaillées, accents orange et navigation affinée.
+Nouveautés V4
+1. Tableau de bord central avec raccourcis vers les nouveaux espaces.
+2. Mes salles : créer plusieurs salles, sélectionner les machines du catalogue et ajouter du matériel personnalisé. La salle active sert de contexte au mini-coach.
+3. Mon quotidien : noter les quantités d'eau et enregistrer les activités extérieures (type, durée, distance et notes).
+4. Mini-coach local : réponses guidées hors ligne, avec prise en compte du nom de la salle et des équipements sélectionnés.
+
+Conservation des données
+Les anciennes clés de stockage de Muscu V3 sont conservées. Les nouveautés utilisent des clés séparées dans le stockage local du navigateur. Les données restent sur le même navigateur/appareil ; ce n'est pas une synchronisation cloud. Évite d'effacer les données du navigateur sans exporter ou recopier tes données.
 
 Installation
-1. Décompresse le ZIP dans un nouveau dossier.
-2. Ouvre index.html pour un essai local. Pour installer la PWA et profiter correctement du mode hors ligne, héberge le dossier sur un site HTTPS ou utilise un serveur local.
-3. Si tu as déjà des images, copie ton dossier « image » à côté de index.html. Le site essaie les fichiers .webp, .jpg et .png.
+Décompresse le ZIP. Ouvre index.html pour tester. Pour installer la PWA et bénéficier du mode hors ligne, utilise un hébergement HTTPS ou un serveur local.
+Si tu possèdes déjà un dossier « image » avec tes photos de machines, copie-le à côté de index.html. Les fichiers .webp, .jpg et .png sont recherchés.
 
-À savoir sur la sauvegarde
-La sauvegarde automatique est locale : elle protège contre certaines pertes de données dans le stockage du site, mais elle ne synchronise pas les appareils et ne survit pas à l'effacement complet des données du navigateur ou à la suppression du profil. Pour un transfert entre appareils ou une vraie sauvegarde externe, il faudra ajouter une exportation ou une synchronisation dédiée.
+À savoir sur le coach
+Le mini-coach V4 est un assistant local à réponses guidées : il fonctionne sans compte ni clé API, mais ce n'est pas encore un grand modèle d'IA générative. Les conseils sont généraux et ne remplacent pas l'avis d'un coach qualifié.
