@@ -212,6 +212,9 @@ nav button[aria-current="page"]{background:var(--acc);color:#11150b;box-shadow:0
 .muscle-map-head{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}.muscle-map-figure{height:142px;display:flex;justify-content:center;align-items:center;margin:-2px 0 10px}.muscle-map-figure .anatomy{height:138px;width:auto;max-width:100%;opacity:.9}.muscle-map{display:flex;flex-wrap:wrap;gap:8px}.muscle-zone{border:1px solid #34434a;border-radius:999px;background:#1a2429;color:#dce4df;padding:10px 13px;font:700 12px inherit;display:flex;align-items:center;gap:7px}.muscle-zone[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#10150a}.muscle-dot{width:8px;height:8px;border-radius:50%;background:#ff986a}.catalogue-count{font-size:12px;color:var(--mut);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .exercise-note{width:100%;min-height:110px;padding:13px;border:1px solid #344047;border-radius:13px;background:#11171a;color:var(--ink);font:14px/1.5 inherit;resize:vertical}.history-line{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-bottom:1px solid #303a40;font-size:13px}.history-line:last-child{border:0}.history-line span{color:var(--mut)}.record-highlight{display:flex;align-items:center;gap:13px}.record-highlight strong{font-size:32px;color:var(--acc);letter-spacing:-.05em}.record-highlight span{font-size:12px;color:var(--mut)}.alternative-row{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;background:#141c20;border:1px solid #303b41;border-radius:13px;padding:12px;color:var(--ink);width:100%;margin-top:7px}.alternative-row span{display:flex;flex-direction:column;gap:4px}.alternative-row small{color:var(--mut)}.alternative-row strong{color:var(--acc);font-size:12px;white-space:nowrap}.timer-card{text-align:center;background:radial-gradient(circle at 50% 0%,rgba(215,255,69,.12),transparent 65%),#151c20}.timer-value{font-size:clamp(48px,12vw,66px);font-weight:900;letter-spacing:-.06em;color:var(--acc);font-variant-numeric:tabular-nums}.timer-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.timer-actions .btn{min-height:44px;font-size:13px;padding:0 13px}.session-history-badge{color:var(--acc);font-size:11px;font-weight:800}
 
+/* Carte musculaire réellement interactive */
+.muscle-map-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}.muscle-view-btn{border:1px solid #35434a;border-radius:999px;background:#11191d;color:var(--ink);padding:9px 13px;font:700 12px inherit}.muscle-view-btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#10150a}.muscle-view-btn.reset{margin-left:auto;color:var(--mut)}.interactive-figure{height:230px!important;margin:0!important;border-radius:15px;background:radial-gradient(ellipse at 50% 45%,#263239 0%,#151d21 65%,transparent 100%)}.interactive-figure .anatomy{height:218px!important;max-width:100%;overflow:visible}.anatomy-body{fill:url(#skinMuscu);stroke:#d5c5bb;stroke-width:1.3;stroke-linejoin:round}.muscle-hotspot{fill:#66777a;fill-opacity:.48;stroke:#a8b7b2;stroke-width:.8;stroke-linejoin:round;cursor:pointer;transition:fill .16s,fill-opacity .16s,stroke .16s}.muscle-hotspot:hover,.muscle-hotspot:focus{fill:#f07845;fill-opacity:.82;stroke:#fff0df;stroke-width:1.5;outline:none}.muscle-hotspot.is-active{fill:#f07845;fill-opacity:.96;stroke:#ffd0ad;stroke-width:1.1}.anatomy-label{fill:#aebbb5;font-size:4px;font-weight:800;letter-spacing:.8px}.muscle-map-feedback{font-size:12px;color:var(--mut);margin-top:11px}.muscle-map-feedback strong{color:var(--acc)}.muscle-zone[aria-pressed=true]{box-shadow:0 0 0 2px #d7ff4533}
+
 </style>
 </head>
 <body>
@@ -263,7 +266,7 @@ function nid(){return "s"+Date.now().toString(36)+Math.floor(Math.random()*99)}
   }catch(e){}
 })();
 var tK=key(new Date()),pf=ld("prof2",{});
-var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,smode:"mine",calOffset:0,notes:ld("muscu_notes_v1",{}),qmode:"all",muscleMap:false,addm:{id:"",name:"",w:"",s:3,r:10}};
+var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,smode:"mine",calOffset:0,notes:ld("muscu_notes_v1",{}),qmode:"all",muscleMap:false,mview:"front",addm:{id:"",name:"",w:"",s:3,r:10}};
 function arr(k){var v=ld(k,[]);return (Array.isArray(v)?v:[]).filter(function(n){return typeof n=="string"&&ex(n)})}
 st.fav=arr("fav2");st.log=ld("log2",{});st.plan=ld("plan2",{});st.run=ld("run2",null);
 if(st.run&&!Array.isArray(st.run.items))st.run=null;
@@ -294,27 +297,36 @@ function setAdd(n){var m=mk(n);st.addm={id:st.sv||(st.S.length?st.S[0].id:"new")
 function list(){
   var q=st.q.toLowerCase(),h='<h1>Machines</h1><label>Recherche avancée · nom, muscle, mouvement ou conseil<input id="q" type="search" placeholder="Ex. dorsaux, tirage, posture…" value="'+esc(st.q)+'"></label><div class="chips">';
   G.forEach(function(x){h+='<button class="chip" data-g="'+x+'" aria-pressed="'+(x==st.g)+'">'+x+'</button>'});
-  h+='</div><div class="muscle-map-box"><div class="muscle-map-head"><b>Carte des muscles</b><span class="mut">Choisis une zone pour filtrer les machines</span></div><div class="muscle-map-figure">'+anatomySvg('')+'</div><div class="muscle-map">'+['Jambes','Dos','Pectoraux','Épaules','Bras','Abdos','Cardio'].map(function(x){return '<button class="muscle-zone" data-g="'+x+'" aria-pressed="'+(st.g==x)+'"><span class="muscle-dot"></span>'+x+'</button>'}).join('')+'</div></div><div class="catalogue-count">'+M.length+' machines au catalogue</div>';var n=0;
+  h+='</div><div class="muscle-map-box"><div class="muscle-map-head"><b>Carte musculaire interactive</b><span class="mut">Appuie directement sur une zone du corps ou utilise les filtres.</span></div><div class="muscle-map-controls"><button class="muscle-view-btn" data-mview="front" aria-pressed="'+(st.mview==='front')+'">Vue avant</button><button class="muscle-view-btn" data-mview="back" aria-pressed="'+(st.mview==='back')+'">Vue arrière</button><button class="muscle-view-btn reset" data-g="Tous">Tout afficher</button></div><div class="muscle-map-figure interactive-figure">'+anatomySvg(st.g,st.mview,true)+'</div><div class="muscle-map">'+['Jambes','Dos','Pectoraux','Épaules','Bras','Abdos','Cardio'].map(function(x){return '<button class="muscle-zone" data-g="'+x+'" aria-pressed="'+(st.g==x)+'"><span class="muscle-dot"></span>'+x+'</button>'}).join('')+'</div><div class="muscle-map-feedback">'+(st.g==='Tous'?'Sélectionne un muscle pour afficher les machines correspondantes.':'Filtre actif : <strong>'+esc(st.g)+'</strong> · '+M.filter(function(m){return m[1]===st.g}).length+' machine(s)')+'</div></div><div class="catalogue-count">'+M.length+' machines au catalogue</div>';var n=0;
   M.forEach(function(m){
     if((st.g=="Favoris"?st.fav.indexOf(m[0])<0:(st.g!="Tous"&&m[1]!=st.g))||(q&&(m.join(" ").toLowerCase().indexOf(q)<0)))return;n++;
     h+='<button class="card" data-open="'+m[0]+'">'+th(m[0])+'<div class="grow"><div class="name">'+m[0]+(st.fav.indexOf(m[0])>=0?' ★':'')+'</div><div class="mut">'+m[2]+'</div></div><div class="right">'+R(m)[0]+'<div class="mut">'+m[5]+'</div></div></button>'});
   if(!n)h+='<p class="mut">'+(st.g=="Favoris"?"Aucun favori pour l’instant.":"Aucune machine ne correspond.")+'</p>';
   return h+'<p class="mut">Séries, répétitions et poids sont des repères indicatifs, à adapter à ton niveau.</p>';
 }
-function anatomySvg(group){
-  // Silhouette anatomique stylisée, avec zones musculaires mises en évidence selon la famille.
-  var front='<path d="M50 12c-8 0-13 6-13 14 0 7 4 12 9 14l-2 8-12 5-9 13-4 30 8 2 7-25 5-8-3 27-4 43 10 2 8-39 8 39 10-2-4-43-3-27 5 8 7 25 8-2-4-30-9-13-12-5-2-8c5-2 9-7 9-14 0-8-5-14-13-14z"/>';
-  var back='<path d="M50 12c-8 0-13 6-13 14 0 7 4 12 9 14l-2 8-12 5-9 13-4 30 8 2 7-25 5-8-3 27-4 43 10 2 8-39 8 39 10-2-4-43-3-27 5 8 7 25 8-2-4-30-9-13-12-5-2-8c5-2 9-7 9-14 0-8-5-14-13-14z"/>';
-  var overlays={
-   'Jambes':'<path class="hot" d="M35 73l14 2-3 39-7 17-5-1 3-43zM51 75l14-2-2 14 3 43-5 1-7-17z"/>',
-   'Dos':'<path class="hot" d="M39 45l11 6 11-6 7 12-8 16-10-5-10 5-8-16z"/>',
-   'Pectoraux':'<path class="hot" d="M37 48q13-8 25 0l-2 14q-12 8-22 0z"/>',
-   'Épaules':'<path class="hot" d="M31 47q-8 0-12 12l8 8 12-12zM69 47q8 0 12 12l-8 8-12-12z"/>',
-   'Bras':'<path class="hot" d="M25 57l-7 19 5 9 9-23zM75 57l7 19-5 9-9-23z"/>',
-   'Abdos':'<path class="hot" d="M43 57h14l3 25-10 8-10-8z"/>',
-   'Cardio':'<path class="hot" d="M35 73l14 2-3 39-7 17-5-1 3-43zM51 75l14-2-2 14 3 43-5 1-7-17zM37 48q13-8 25 0l-2 14q-12 8-22 0z"/>'
-  };
-  return '<svg class="anatomy" viewBox="0 0 100 150" role="img" aria-label="Schéma anatomique des muscles sollicités"><defs><linearGradient id="skinMuscu" x1="0" x2="1"><stop stop-color="#b9a59a"/><stop offset="1" stop-color="#78675f"/></linearGradient></defs><g fill="url(#skinMuscu)" stroke="#d5c5bb" stroke-width="1.3" stroke-linejoin="round">'+(group==='Dos'?back:front)+'</g><g fill="#f07845" opacity=".96">'+(overlays[group]||'')+'</g><g fill="none" stroke="#e9d8cd" stroke-width=".65" opacity=".45"><path d="M50 42v92M39 74l11 4 11-4M42 93h16M42 105h16"/></g></svg>';
+function anatomySvg(group,view,interactive){
+  view=view||'front';
+  var selected=group||'';
+  var body='<path d="M50 8c-8 0-13 6-13 14 0 7 4 12 9 15l-2 8-12 5-11 13-5 29 8 3 8-24 5-7-3 27-4 42 11 2 9-38 9 38 11-2-4-42-3-27 5 7 8 24 8-3-5-29-11-13-12-5-2-8c5-2 9-8 9-15C63 14 58 8 50 8z"/>';
+  var zones=view==='front' ? [
+    ['Épaules','M35 44 Q26 42 22 53 L31 65 40 54Z M65 44 Q74 42 78 53 L69 65 60 54Z'],
+    ['Pectoraux','M38 48 Q50 42 62 48 L61 62 Q50 68 39 62Z'],
+    ['Bras','M25 55 L19 75 23 85 31 62Z M75 55 L81 75 77 85 69 62Z'],
+    ['Abdos','M42 63 L58 63 59 84 50 91 41 84Z'],
+    ['Jambes','M39 88 L49 91 46 119 42 137 35 136 37 111Z M51 91 L61 88 63 111 65 136 58 137 54 119Z']
+  ] : [
+    ['Dos','M38 43 Q50 48 62 43 L68 61 59 79 50 73 41 79 32 61Z'],
+    ['Épaules','M35 44 Q26 42 22 53 L31 65 40 54Z M65 44 Q74 42 78 53 L69 65 60 54Z'],
+    ['Bras','M25 55 L19 75 23 85 31 62Z M75 55 L81 75 77 85 69 62Z'],
+    ['Jambes','M39 88 L49 91 46 119 42 137 35 136 37 111Z M51 91 L61 88 63 111 65 136 58 137 54 119Z']
+  ];
+  var shapes='';
+  zones.forEach(function(z){
+    var active=selected===z[0] || (z[0]==='Bras'&&selected==='Bras') || (z[0]==='Dos'&&selected==='Dos');
+    shapes+='<path d="'+z[1]+'" class="muscle-hotspot'+(active?' is-active':'')+'"'+(interactive?' data-muscle="'+z[0]+'" role="button" tabindex="0" aria-label="Filtrer les machines : '+z[0]+'"':'')+' />';
+  });
+  var label=interactive?'<text x="50" y="148" text-anchor="middle" class="anatomy-label">'+(view==='front'?'AVANT DU CORPS':'ARRIÈRE DU CORPS')+'</text>':'';
+  return '<svg class="anatomy '+(interactive?'anatomy-interactive':'')+'" viewBox="0 0 100 154" role="img" aria-label="Carte musculaire '+(view==='front'?'vue avant':'vue arrière')+' : zones sélectionnables"><defs><linearGradient id="skinMuscu" x1="0" x2="1"><stop stop-color="#b9a59a"/><stop offset="1" stop-color="#78675f"/></linearGradient></defs><path class="anatomy-body" d="'+body.match(/d="([^"]+)/)[1]+'"/><g class="anatomy-zones">'+shapes+'</g><g fill="none" stroke="#e9d8cd" stroke-width=".65" opacity=".28" pointer-events="none"><path d="M50 42v92M39 74l11 4 11-4M42 93h16M42 105h16"/></g>'+label+'</svg>';
 }
 function machineDetail(m){
  var group=m[1],muscles=m[2],tip=m[6];
@@ -494,6 +506,9 @@ function draw(){
   var q=document.getElementById("q");
   if(q)q.addEventListener("input",function(){st.q=q.value;var p=q.selectionStart;draw();var n=document.getElementById("q");n.focus();n.setSelectionRange(p,p)});
 }
+document.addEventListener("keydown",function(e){
+  var t=e.target;if((e.key==="Enter"||e.key===" ")&&t&&t.dataset&&t.dataset.muscle){e.preventDefault();st.g=t.dataset.muscle;draw()}
+});
 document.addEventListener("input",function(e){
   var t=e.target,d=t.dataset,s=SS(st.sv);
   if(d.note){st.notes[d.note]=t.value;save();return}
@@ -505,8 +520,10 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("change",function(e){if(e.target.id=="sl"){st.addm.id=e.target.value;draw()}});
 document.addEventListener("click",function(e){
-  var t=e.target.closest("button");if(!t)return;var d=t.dataset;st.msg=d.addgo?st.msg:"";
+  var t=e.target.closest("button,[data-muscle]");if(!t)return;var d=t.dataset;st.msg=d.addgo?st.msg:"";
   if(d.tab){st.tab=d.tab;st.open=""}
+  else if(d.mview){st.mview=d.mview;draw()}
+  else if(d.muscle){st.g=d.muscle;draw()}
   else if(d.g)st.g=d.g;
   else if(d.open){st.open=d.open;setAdd(d.open)}
   else if(d.back)st.open="";

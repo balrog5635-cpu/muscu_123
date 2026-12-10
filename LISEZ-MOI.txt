@@ -26,3 +26,10 @@ NOUVEAUTÉS — VERSION 3.1
 - Les données existantes (séances, favoris, calendrier, suivi) sont conservées. Les notes sont stockées dans muscu_notes_v1.
 
 IMPORTANT : les charges, répétitions et conseils restent des repères indicatifs. Adapte les exercices à ton niveau et demande conseil à un encadrant si nécessaire.
+
+
+MISE À JOUR 3.2 — CARTE MUSCULAIRE INTERACTIVE
+- Vue avant / vue arrière du corps.
+- Zones musculaires directement sélectionnables sur le schéma.
+- Les boutons de zones et le schéma filtrent ensemble le catalogue.
+- Navigation clavier possible sur les zones du schéma.
