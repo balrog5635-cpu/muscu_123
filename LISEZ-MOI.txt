@@ -1,0 +1,20 @@
+MUSCU – VERSION 3
+
+Contenu
+- index.html : application et interface mises à jour
+- machines.js : catalogue des machines
+- manifest.webmanifest, sw.js et icônes : installation PWA et fonctionnement hors ligne
+- dossier image/ : place ici tes photos existantes (WebP, JPG ou PNG)
+
+Nouveautés
+1. Fiches machines enrichies : schéma anatomique stylisé, muscles sollicités, installation, exécution et erreurs fréquentes.
+2. Sauvegarde automatique locale : une copie miroir des séances, favoris, historique, planning et préférences est conservée dans le stockage du navigateur.
+3. Finitions visuelles : thème sombre premium, cartes retravaillées, accents orange et navigation affinée.
+
+Installation
+1. Décompresse le ZIP dans un nouveau dossier.
+2. Ouvre index.html pour un essai local. Pour installer la PWA et profiter correctement du mode hors ligne, héberge le dossier sur un site HTTPS ou utilise un serveur local.
+3. Si tu as déjà des images, copie ton dossier « image » à côté de index.html. Le site essaie les fichiers .webp, .jpg et .png.
+
+À savoir sur la sauvegarde
+La sauvegarde automatique est locale : elle protège contre certaines pertes de données dans le stockage du site, mais elle ne synchronise pas les appareils et ne survit pas à l'effacement complet des données du navigateur ou à la suppression du profil. Pour un transfert entre appareils ou une vraie sauvegarde externe, il faudra ajouter une exportation ou une synchronisation dédiée.

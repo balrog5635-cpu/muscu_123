@@ -2,9 +2,9 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Muscu – les machines</title>
+<title>Muscu – entraînement</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#B93A0B">
+<meta name="theme-color" content="#101214">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -48,6 +48,30 @@ nav button{font-size:13px}
 .thumb svg{width:68%;height:68%}.big svg{width:96px;height:96px}
 .thumb img,.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 select{height:48px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:400 16px inherit;background:var(--card);color:var(--ink)}
+
+/* Muscu v3 – fiches détaillées et interface premium */
+:root{--acc:#e66a32;--line:#34383d;--bg:#101214;--card:#1b1f23;--ink:#f3f4f4;--mut:#a8afb5;--ph:#292e33;color-scheme:dark}
+body{background:radial-gradient(ellipse at 50% -20%,#29211d 0%,var(--bg) 58%);}
+main{gap:14px;padding-top:26px}
+.card,.col{border:1px solid rgba(255,255,255,.055);box-shadow:0 8px 24px rgba(0,0,0,.12)}
+.btn{background:linear-gradient(135deg,#f08045,#c94b20);box-shadow:0 6px 18px rgba(230,106,50,.18)}
+.chip{border:1px solid var(--line)}
+.chip[aria-pressed="true"]{background:var(--acc);color:#171717;border-color:var(--acc)}
+nav{background:rgba(24,27,30,.96);backdrop-filter:blur(16px);border-color:#34383d}
+nav button[aria-current="page"]{color:#ff986a}
+.detail-hero{display:grid;grid-template-columns: minmax(110px, .75fr) 1.25fr;gap:14px;align-items:center;background:linear-gradient(145deg,#272b30,#191c20);border:1px solid #363b40;border-radius:18px;padding:14px}
+.anatomy{width:100%;max-width:170px;justify-self:center;filter:drop-shadow(0 8px 14px rgba(0,0,0,.3))}
+.detail-kicker{color:#ff986a;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.detail-title{font-size:25px;line-height:1.12;font-weight:800;margin-top:5px}
+.detail-section{background:linear-gradient(145deg,#202429,#191c20);border:1px solid #34393e;border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:9px}
+.detail-section h2{font-size:15px;margin:0}
+.detail-section p{font-size:14px;line-height:1.5;margin:0;color:var(--mut)}
+.detail-list{margin:0;padding-left:19px;color:var(--mut);font-size:14px;line-height:1.55}
+.safety-note{border-left:3px solid #e66a32;background:#2b211d;padding:11px 12px;border-radius:8px;color:#f0c2aa;font-size:13px;line-height:1.45}
+.backup-status{display:flex;gap:10px;align-items:flex-start}
+.backup-dot{width:9px;height:9px;border-radius:50%;background:#65c98a;flex:none;margin-top:5px;box-shadow:0 0 10px #65c98a66}
+@media(max-width:390px){.detail-hero{grid-template-columns:105px 1fr}.detail-title{font-size:21px}}
+
 </style>
 </head>
 <body>
@@ -63,7 +87,7 @@ function ex(n){return IX[n]!==undefined}
 function g(n){return M[IX[n]]}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
 function slug(n){return n.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")}
-function img(n){var b="images/"+slug(n);return '<img src="'+b+'.jpg" alt="" loading="lazy" onerror="if(this.dataset.t){this.remove()}else{this.dataset.t=1;this.src=\''+b+'.png\'}">'}
+function img(n){var b=slug(n),a=["image/"+b+".webp","image/"+b+".jpg","image/"+b+".png","images/"+b+".jpg","images/"+b+".png"];return '<img src="'+a[0]+'" alt="" loading="lazy" onerror="var i=+(this.dataset.i||0)+1;this.dataset.i=i;if(i<5){this.src=[\'image/'+b+'.webp\',\'image/'+b+'.jpg\',\'image/'+b+'.png\',\'images/'+b+'.jpg\',\'images/'+b+'.png\'][i]}else{this.remove()}" />'}
 var IL={
 "Jambes":'<path d="M10 52h14"/><path d="M14 44l16-14 14 16"/><circle cx="14" cy="44" r="2"/><circle cx="30" cy="30" r="2"/><rect x="47" y="26" width="7" height="26" rx="2"/><path d="M44 46h3"/>',
 "Dos":'<path d="M12 12h40"/><circle cx="32" cy="27" r="4"/><path d="M32 33v20"/><path d="M32 38l-12-12-4-14"/><path d="M32 38l12-12 4-14"/><path d="M12 8v8M52 8v8"/>',
@@ -77,6 +101,16 @@ function th(n){return '<div class="thumb">'+ill(g(n)[1])+img(n)+'</div>'}
 function ld(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v&&typeof v=="object"?v:d}catch(e){return d}}
 function key(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function nid(){return "s"+Date.now().toString(36)+Math.floor(Math.random()*99)}
+// Restauration automatique d'une copie locale si les données principales ont disparu.
+(function restoreAutoBackup(){
+  try{
+    var snap=JSON.parse(localStorage.getItem("muscu_auto_backup_v1")||"null");
+    if(!snap||!snap.data)return;
+    Object.keys(snap.data).forEach(function(k){
+      if(localStorage.getItem(k)===null && snap.data[k]!==undefined) localStorage.setItem(k,JSON.stringify(snap.data[k]));
+    });
+  }catch(e){}
+})();
 var tK=key(new Date()),pf=ld("prof2",{});
 var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,addm:{id:"",name:"",w:"",s:3,r:10}};
 function arr(k){var v=ld(k,[]);return (Array.isArray(v)?v:[]).filter(function(n){return typeof n=="string"&&ex(n)})}
@@ -90,7 +124,14 @@ var sv=ld("seances3",null);
 st.S=Array.isArray(sv)?sv.filter(function(x){return x&&x.id&&Array.isArray(x.items)}):[];
 if(!sv){var old=arr("seance2");if(old.length)st.S=[{id:"s1",name:"Ma séance",items:old.map(mk)}]}
 st.S.forEach(function(x){x.items=x.items.filter(function(i){return i&&ex(i.n)})});
-function save(){try{localStorage.setItem("seances3",JSON.stringify(st.S));localStorage.setItem("fav2",JSON.stringify(st.fav));localStorage.setItem("log2",JSON.stringify(st.log));localStorage.setItem("plan2",JSON.stringify(st.plan));localStorage.setItem("run2",JSON.stringify(st.run));localStorage.setItem("prof2",JSON.stringify({obj:st.obj}))}catch(e){}}
+function save(){
+  try{
+    var data={seances3:st.S,fav2:st.fav,log2:st.log,plan2:st.plan,run2:st.run,prof2:{obj:st.obj}};
+    Object.keys(data).forEach(function(k){localStorage.setItem(k,JSON.stringify(data[k]))});
+    // Copie miroir automatique sur le même navigateur et le même appareil.
+    localStorage.setItem("muscu_auto_backup_v1",JSON.stringify({savedAt:new Date().toISOString(),data:data}));
+  }catch(e){st.backupError=true;}
+}
 function SS(id){for(var i=0;i<st.S.length;i++)if(st.S[i].id==id)return st.S[i];return null}
 function mmss(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
 function fd(k){return new Date(k+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
@@ -109,8 +150,59 @@ function list(){
   if(!n)h+='<p class="mut">'+(st.g=="Favoris"?"Aucun favori pour l’instant.":"Aucune machine ne correspond.")+'</p>';
   return h+'<p class="mut">Séries, répétitions et poids sont des repères indicatifs, à adapter à ton niveau.</p>';
 }
+function anatomySvg(group){
+  // Silhouette anatomique stylisée, avec zones musculaires mises en évidence selon la famille.
+  var front='<path d="M50 12c-8 0-13 6-13 14 0 7 4 12 9 14l-2 8-12 5-9 13-4 30 8 2 7-25 5-8-3 27-4 43 10 2 8-39 8 39 10-2-4-43-3-27 5 8 7 25 8-2-4-30-9-13-12-5-2-8c5-2 9-7 9-14 0-8-5-14-13-14z"/>';
+  var back='<path d="M50 12c-8 0-13 6-13 14 0 7 4 12 9 14l-2 8-12 5-9 13-4 30 8 2 7-25 5-8-3 27-4 43 10 2 8-39 8 39 10-2-4-43-3-27 5 8 7 25 8-2-4-30-9-13-12-5-2-8c5-2 9-7 9-14 0-8-5-14-13-14z"/>';
+  var overlays={
+   'Jambes':'<path class="hot" d="M35 73l14 2-3 39-7 17-5-1 3-43zM51 75l14-2-2 14 3 43-5 1-7-17z"/>',
+   'Dos':'<path class="hot" d="M39 45l11 6 11-6 7 12-8 16-10-5-10 5-8-16z"/>',
+   'Pectoraux':'<path class="hot" d="M37 48q13-8 25 0l-2 14q-12 8-22 0z"/>',
+   'Épaules':'<path class="hot" d="M31 47q-8 0-12 12l8 8 12-12zM69 47q8 0 12 12l-8 8-12-12z"/>',
+   'Bras':'<path class="hot" d="M25 57l-7 19 5 9 9-23zM75 57l7 19-5 9-9-23z"/>',
+   'Abdos':'<path class="hot" d="M43 57h14l3 25-10 8-10-8z"/>',
+   'Cardio':'<path class="hot" d="M35 73l14 2-3 39-7 17-5-1 3-43zM51 75l14-2-2 14 3 43-5 1-7-17zM37 48q13-8 25 0l-2 14q-12 8-22 0z"/>'
+  };
+  return '<svg class="anatomy" viewBox="0 0 100 150" role="img" aria-label="Schéma anatomique des muscles sollicités"><defs><linearGradient id="skinMuscu" x1="0" x2="1"><stop stop-color="#b9a59a"/><stop offset="1" stop-color="#78675f"/></linearGradient></defs><g fill="url(#skinMuscu)" stroke="#d5c5bb" stroke-width="1.3" stroke-linejoin="round">'+(group==='Dos'?back:front)+'</g><g fill="#f07845" opacity=".96">'+(overlays[group]||'')+'</g><g fill="none" stroke="#e9d8cd" stroke-width=".65" opacity=".45"><path d="M50 42v92M39 74l11 4 11-4M42 93h16M42 105h16"/></g></svg>';
+}
+function machineDetail(m){
+ var group=m[1],muscles=m[2],tip=m[6];
+ var install={
+  'Jambes':'Ajuste le siège et les appuis pour que les articulations restent dans un axe confortable. Commence sans charge ou avec une charge très légère pour vérifier le réglage.',
+  'Dos':'Règle le siège et les supports pour garder le buste stable. Place les mains sans forcer les poignets et évite de donner de l’élan avec le dos.',
+  'Pectoraux':'Ajuste le siège afin que les poignées soient à une hauteur confortable. Garde les épaules détendues et le dos soutenu lorsque la machine le permet.',
+  'Épaules':'Règle les appuis à une hauteur adaptée à tes articulations. Garde le mouvement dans une amplitude confortable, sans chercher à monter trop haut.',
+  'Bras':'Stabilise le buste et aligne les coudes avec l’axe de mouvement lorsque la machine le permet. Garde les poignets dans le prolongement des avant-bras.',
+  'Abdos':'Place les appuis sans comprimer le cou ou le bas du dos. Contracte le tronc et évite de tirer avec les bras ou de donner des à-coups.',
+  'Cardio':'Règle la machine selon les indications du fabricant. Commence progressivement et garde une posture stable pendant toute la durée de l’effort.'
+ };
+ var move={
+  'Jambes':'Effectue le mouvement lentement, sans rebond. Garde les genoux dans la direction des pieds et ne verrouille pas brutalement les articulations.',
+  'Dos':'Initie le mouvement de façon contrôlée et garde le tronc stable. Évite de tirer en balançant le corps ou en arrondissant le dos.',
+  'Pectoraux':'Pousse ou rapproche les poignées sans à-coups. Contrôle aussi le retour : ne laisse pas les charges ramener les bras brusquement.',
+  'Épaules':'Déplace les bras sans élan et reste dans une amplitude indolore. Évite de hausser les épaules vers les oreilles.',
+  'Bras':'Garde les coudes aussi stables que possible et réalise le mouvement sans balancer le buste.',
+  'Abdos':'Réalise une flexion contrôlée du tronc en gardant la nuque détendue. Expire pendant l’effort et évite de tirer sur la tête.',
+  'Cardio':'Garde un rythme régulier qui te permet de conserver une posture stable. Augmente l’intensité progressivement selon tes sensations.'
+ };
+ var errors={
+  'Jambes':'Genoux qui rentrent vers l’intérieur, rebond en bas du mouvement ou amplitude forcée.',
+  'Dos':'Élan du buste, épaules remontées, dos arrondi ou traction brusque.',
+  'Pectoraux':'Épaules qui partent vers l’avant, poignées trop éloignées ou retour non contrôlé.',
+  'Épaules':'Charge trop lourde, dos qui se cambre ou mouvement réalisé avec de l’élan.',
+  'Bras':'Coudes qui bougent excessivement, poignets cassés ou balancement du corps.',
+  'Abdos':'Tirer sur la nuque, bloquer la respiration ou effectuer des mouvements brusques.',
+  'Cardio':'Démarrer trop vite, se tenir de façon instable ou ignorer les signaux de fatigue.'
+ };
+ return '<div class="detail-hero">'+anatomySvg(group)+'<div><div class="detail-kicker">Groupe musculaire · '+esc(group)+'</div><div class="detail-title">'+esc(m[0])+'</div><p class="mut" style="margin:7px 0 0">'+esc(muscles)+'</p></div></div>'+
+ '<section class="detail-section"><h2>Muscles sollicités</h2><p>'+esc(muscles)+'. Le schéma met en évidence la zone principale de travail ; les muscles secondaires peuvent participer selon la posture et la variante de la machine.</p></section>'+
+ '<section class="detail-section"><h2>1. Installation</h2><p>'+esc(install[group]||install['Jambes'])+'</p></section>'+
+ '<section class="detail-section"><h2>2. Exécution du mouvement</h2><p>'+esc(tip)+'. '+esc(move[group]||move['Jambes'])+'</p></section>'+
+ '<section class="detail-section"><h2>Erreurs fréquentes</h2><p>'+esc(errors[group]||errors['Jambes'])+'</p></section>'+
+ '<div class="safety-note"><strong>Conseil de sécurité :</strong> les indications sont générales et ne remplacent pas la démonstration d’un coach. Demande de l’aide pour régler une machine, commence léger, ne cherche pas à soulever lourd et arrête si tu ressens une douleur.</div>';
+}
 function fiche(){
-  var m=g(st.open),r=R(m),f=st.fav.indexOf(m[0])>=0,a=st.addm,h='<button class="link" data-back="1">← Retour aux machines</button><div class="big">'+ill(m[1])+img(m[0])+'</div><div class="mut" style="color:var(--acc);font-weight:600">'+m[1]+'</div><h1>'+m[0]+'</h1><button class="link" data-fav="'+m[0]+'">'+(f?'★ Retirer des favoris':'☆ Ajouter aux favoris')+'</button><div class="col">'+kv("Muscles travaillés",m[2])+kv("Séries × reps conseillées",r[0])+kv("Repos entre séries",r[1])+kv("Plage de poids",m[5])+'</div><div class="col">'+m[6]+'</div>';
+  var m=g(st.open),r=R(m),f=st.fav.indexOf(m[0])>=0,a=st.addm,h='<button class="link" data-back="1">← Retour aux machines</button>'+machineDetail(m)+'<button class="link" data-fav="'+m[0]+'">'+(f?'★ Retirer des favoris':'☆ Ajouter aux favoris')+'</button><div class="col">'+kv("Séries indicatives",r[0])+kv("Repos indicatif",r[1])+'</div>';
   if(st.msg)h+='<div class="col" role="status">'+st.msg+'</div>';
   h+='<div class="col"><div class="name">Ajouter à une séance</div><label>Séance<select id="sl">';
   st.S.forEach(function(x){h+='<option value="'+x.id+'"'+(a.id==x.id?' selected':'')+'>'+esc(x.name)+'</option>'});
@@ -195,7 +287,7 @@ function adv(n){
 }
 function suivi(){
   var ks=Object.keys(st.log).sort().reverse(),now=new Date(tK+"T12:00:00"),rec={},cnt={},w=ks.filter(function(k){return (now-new Date(k+"T12:00:00"))/864e5<7}).length;
-  var h='<h1>Suivi</h1><div class="col">'+kv("Séances au total",ks.length)+kv("Séances ces 7 derniers jours",w)+'</div>';
+  var h='<h1>Suivi</h1><div class="col">'+kv("Séances au total",ks.length)+kv("Séances ces 7 derniers jours",w)+'</div><div class="col backup-status"><span class="backup-dot"></span><div><div class="name">Sauvegarde automatique activée</div><div class="mut">Une copie locale de tes séances, favoris et historiques est conservée dans ce navigateur.</div></div></div>';
   if(!ks.length)return h+'<div class="col">Rien à afficher pour l’instant. Termine une séance en notant tes poids pour voir ta progression.</div>';
   ks.forEach(function(k){st.log[k].forEach(function(it){var v=mx(it);if(v>0){rec[it.n]=Math.max(rec[it.n]||0,v);cnt[it.n]=(cnt[it.n]||0)+1}})});
   var names=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).slice(0,8);
@@ -272,6 +364,8 @@ setInterval(function(){
   var el=document.getElementById("tm");if(el)el.textContent=mmss(r);
 },500);
 draw();
+save();
+window.addEventListener("pagehide",function(){save()});
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
