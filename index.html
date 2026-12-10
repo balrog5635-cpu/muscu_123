@@ -142,16 +142,91 @@ nav button[aria-current="page"]{background:var(--acc);color:#11150b;box-shadow:0
 @media(max-width:600px){main{padding:24px 16px 110px;gap:15px}.home-hero{grid-template-columns:1fr;min-height:unset;padding:25px 22px}.home-orbit{position:absolute;width:118px;right:-20px;top:18px;opacity:.5}.home-orbit span{font-size:36px}.home-copy{position:relative;z-index:1}.home-title{font-size:clamp(35px,10vw,48px);max-width:85%}.home-sub{max-width:85%}.home-stats{gap:8px}.home-stat{padding:13px 12px}.home-stat strong{font-size:23px}.home-stat span{font-size:9px}.home-quick{gap:9px}.home-quick .card{padding:12px;gap:9px}.home-quick .quick-icon{width:36px;height:36px}nav{bottom:9px;width:calc(100% - 16px);border-radius:17px}nav button{min-width:0;font-size:10px;padding:0 2px}}
 @media(max-width:370px){nav button{font-size:9px}.home-stats{grid-template-columns:1fr 1fr}.home-stat:last-child{grid-column:span 2}}
 
+
+/* Séances guidées et calendrier premium */
+.session-heading p,.calendar-heading p{margin:8px 0 0;max-width:560px}
+.session-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:6px;border:1px solid #29343a;background:#11171a;border-radius:17px}
+.session-tab{min-height:47px;border:0;border-radius:12px;background:transparent;color:#9aa5a5;font:750 13px inherit}
+.session-tab span{display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 6px;margin-left:5px;border-radius:99px;background:#283238;color:#cbd4d0;font-size:11px}
+.session-tab[aria-pressed="true"]{background:#d7ff45;color:#11150b;box-shadow:0 5px 16px #d7ff4520}
+.session-tab[aria-pressed="true"] span{background:#b6db32;color:#11150b}
+.session-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0}
+.session-intro .btn{min-height:43px;padding:0 15px;white-space:nowrap}
+.session-card{display:flex;align-items:center;gap:13px;padding:15px;border-radius:18px;border:1px solid #29343a;background:linear-gradient(130deg,#1a2226,#12181b)}
+.session-card-mark{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:13px;background:#d7ff4518;color:#d7ff45;font-size:23px}
+.session-card .mut{margin-top:5px}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:30px 20px;border:1px dashed #3b484c;border-radius:20px;background:#12191c}
+.empty-symbol{width:52px;height:52px;border-radius:17px;display:grid;place-items:center;background:#d7ff4518;color:#d7ff45;font-size:28px}
+.empty-state .mut{max-width:270px}
+.preset-intro{padding:16px;border:1px solid #344047;border-radius:18px;background:radial-gradient(circle at 100% 0%,#d7ff4517,transparent 55%),#141b1f}
+.preset-intro .name{font-size:18px;margin:5px 0}
+.preset-card{padding:17px;border-radius:19px;border:1px solid #2c373d;background:linear-gradient(145deg,#1b2428,#12181b);box-shadow:0 10px 26px #0003;display:flex;flex-direction:column;gap:9px}
+.preset-top{display:flex;align-items:center;justify-content:space-between}
+.preset-tag{display:inline-flex;padding:6px 10px;border-radius:99px;background:#d7ff4518;color:#d7ff45;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.preset-card>.name{font-size:19px}
+.preset-exercises{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+.preset-exercises span{padding:6px 9px;border-radius:8px;background:#202a2f;color:#c3ceca;font-size:11px}
+.preset-use{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:3px}
+.preset-use span{font-size:20px}
+.calendar-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.calendar-summary>div{padding:13px 10px;border-radius:15px;border:1px solid #29343a;background:linear-gradient(145deg,#1b2428,#12181b);display:flex;flex-direction:column;gap:4px}
+.calendar-summary strong{font-size:25px;line-height:1;color:#d7ff45;font-weight:850;letter-spacing:-.05em}
+.calendar-summary span{font-size:10px;color:#9aa5a5;line-height:1.25}
+.calendar-panel{padding:15px;border:1px solid #2c383e;border-radius:21px;background:linear-gradient(145deg,#1a2226,#11171a);box-shadow:0 14px 36px #0003}
+.calendar-monthbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.calendar-month{text-transform:capitalize;font-size:19px;font-weight:850;letter-spacing:-.04em}
+.month-arrow{width:38px;height:38px;border:1px solid #344047;border-radius:12px;background:#202a2f;color:#d7ff45;font-size:25px;line-height:1}
+.calendar-today{display:block;margin:10px 0 14px auto;border:0;background:transparent;color:#d7ff45;font-size:12px;font-weight:800}
+.cal-premium{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal-premium .w{padding:5px 0 9px;color:#879492;font-size:10px;font-weight:800}
+.day-premium{min-height:47px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid transparent;border-radius:13px;background:#192125;color:#dce4df;font-size:13px;font-weight:750}
+.day-premium.today{background:#d7ff45;color:#11150b;box-shadow:0 4px 13px #d7ff4525}
+.day-premium.sel:not(.today){border-color:#d7ff45;background:#28352b;color:#efffd0}
+.day-premium i{width:5px;height:5px;border-radius:50%;background:#d7ff45;display:block}
+.day-premium .empty-dot{visibility:hidden}
+.day-premium.has-done i{background:#65d99b}
+.day-premium.has-plan i{background:#ffad66}
+.day-premium.today i{background:#11150b}
+.calendar-empty{min-height:47px}
+.calendar-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:13px;color:#9aa5a5;font-size:10px}
+.calendar-legend span{display:flex;align-items:center;gap:6px}
+.calendar-legend i{width:7px;height:7px;border-radius:50%;display:inline-block;background:#65d99b}
+.calendar-legend span+span i{background:#ffad66}
+.selected-day{padding:17px;border:1px solid #2d383d;border-radius:20px;background:linear-gradient(145deg,#1b2428,#12181b);display:flex;flex-direction:column;gap:12px}
+.selected-day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid #2b353a}
+.selected-day-head .name{font-size:17px;margin-top:4px}
+.selected-date{font-size:34px;font-weight:900;letter-spacing:-.07em;color:#d7ff45}
+.calendar-status{align-self:flex-start;padding:7px 10px;border-radius:99px;font-size:11px;font-weight:800}
+.done-status{background:#65d99b18;color:#65d99b}
+.plan-status{background:#ffad6618;color:#ffad66}
+.free-status{background:#d7ff4515;color:#d7ff45}
+.plan-picker-title{font-size:13px;font-weight:800;margin-top:4px}
+.plan-options{display:flex;flex-direction:column;gap:7px}
+.plan-option{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid #344047;border-radius:12px;background:#192125;color:#e8eee9;text-align:left;font:700 13px inherit}
+.plan-option b{font-size:19px;color:#d7ff45}
+@media(max-width:420px){main{padding-left:16px;padding-right:16px}.calendar-panel{padding:11px}.cal-premium{gap:3px}.day-premium{min-height:42px;border-radius:10px}.calendar-summary>div{padding:11px 8px}.calendar-summary strong{font-size:22px}.session-intro .btn{font-size:12px;padding:0 11px}}
+
 </style>
 </head>
 <body>
 <main id="app"></main>
-<nav><button data-tab="accueil">Accueil</button><button data-tab="machines">Machines</button><button data-tab="seance">Ma séance</button><button data-tab="calendrier">Calendrier</button><button data-tab="suivi">Suivi</button></nav>
+<nav><button data-tab="accueil">Accueil</button><button data-tab="machines">Machines</button><button data-tab="seance">Séances</button><button data-tab="calendrier">Calendrier</button><button data-tab="suivi">Suivi</button></nav>
 <script src="machines.js"></script>
 <script>
 var G=["Tous","Favoris","Jambes","Dos","Pectoraux","Épaules","Bras","Abdos","Cardio"];
 var OB={hyper:["Prise de muscle",null,null],force:["Force","4 × 6","120 s"],endu:["Endurance","3 × 15","45 s"]};
-var PRE=[["Haut du corps",["Développé couché","Tirage vertical","Développé épaules","Pec deck","Tirage horizontal","Curl biceps"]],["Jambes",["Presse à cuisses","Leg extension","Leg curl assis","Mollets debout","Abdos machine"]],["Corps entier",["Presse à cuisses","Développé couché","Tirage vertical","Développé épaules","Curl biceps","Abdos machine"]]];
+var PRE=[
+ ["Pectoraux & triceps",["Développé couché","Développé incliné machine","Pec deck","Écarté poulie vis-à-vis","Extension triceps poulie"],"Pectoraux · Triceps","Poussée"],
+ ["Dos & biceps",["Tirage vertical","Tirage horizontal","Rowing assis","Pull-over machine","Curl biceps"],"Dos · Biceps","Tirage"],
+ ["Dos complet",["Tirage vertical prise serrée","Tirage poitrine prise large","Rowing buste penché machine","Tirage bras tendus poulie","Lombaires banc"],"Dorsaux · Trapèzes","Tirage"],
+ ["Pectoraux complet",["Presse pectorale assise","Développé incliné machine","Développé décliné machine","Pec deck","Dips machine"],"Pectoraux","Poussée"],
+ ["Épaules & bras",["Développé épaules","Élévations latérales","Oiseau machine","Curl pupitre machine","Extension triceps corde"],"Épaules · Biceps · Triceps","Haut du corps"],
+ ["Haut du corps équilibré",["Développé couché","Tirage vertical","Presse pectorale assise","Tirage horizontal","Élévations latérales","Curl biceps"],"Pectoraux · Dos · Bras","Complet"],
+ ["Dos & épaules",["Tirage vertical","Rowing assis","Face pull poulie","Oiseau machine","Shrug machine"],"Dos · Arrière des épaules","Tirage"],
+ ["Pectoraux & épaules",["Développé couché","Développé incliné machine","Pec deck","Développé épaules","Élévations latérales"],"Pectoraux · Épaules","Poussée"],
+ ["Bras complet",["Curl biceps","Curl pupitre machine","Curl poulie basse","Extension triceps poulie","Extension triceps machine","Extension triceps corde"],"Biceps · Triceps","Bras"],
+ ["Haut du corps express",["Tirage vertical","Développé couché","Tirage horizontal","Presse pectorale assise","Curl biceps","Extension triceps poulie"],"Dos · Pectoraux · Bras","Express"]
+];
 var IX={};M.forEach(function(m,i){IX[m[0]]=i});
 function ex(n){return IX[n]!==undefined}
 function g(n){return M[IX[n]]}
@@ -182,7 +257,7 @@ function nid(){return "s"+Date.now().toString(36)+Math.floor(Math.random()*99)}
   }catch(e){}
 })();
 var tK=key(new Date()),pf=ld("prof2",{});
-var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,addm:{id:"",name:"",w:"",s:3,r:10}};
+var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,smode:"mine",calOffset:0,addm:{id:"",name:"",w:"",s:3,r:10}};
 function arr(k){var v=ld(k,[]);return (Array.isArray(v)?v:[]).filter(function(n){return typeof n=="string"&&ex(n)})}
 st.fav=arr("fav2");st.log=ld("log2",{});st.plan=ld("plan2",{});st.run=ld("run2",null);
 if(st.run&&!Array.isArray(st.run.items))st.run=null;
@@ -298,23 +373,29 @@ function accueil(){
   h+='<button class="card" data-tab="suivi"><span class="quick-icon">⌁</span><span class="grow"><span class="name">Ma progression</span><span class="mut">Retrouve ton historique</span></span></button></section>';
   h+='<div class="home-section-head"><h2>Choisis ton objectif</h2></div><div class="chips">';
   Object.keys(OB).forEach(function(k){h+='<button class="chip" data-obj="'+k+'" aria-pressed="'+(k==st.obj)+'">'+OB[k][0]+'</button>'});
-  h+='</div><div class="home-section-head"><h2>Une idée de séance ?</h2><span class="mut">Démarre en un geste</span></div>';
-  PRE.forEach(function(p,i){h+='<div class="card"><div class="grow"><div class="name">'+esc(p[0])+'</div><div class="mut">'+p[1].length+' exercices · programme conseillé</div></div><button class="chk" data-pre="'+i+'">Utiliser</button></div>'});
   h+='<div class="home-note">Pas besoin d’en faire trop : <b>avance à ton rythme</b>, garde une bonne technique et prends le temps de récupérer.</div>';
   return h;
 }
 function seance(){
-  var s=SS(st.sv),h;
+  var s=SS(st.sv),h='';
   if(!s){
-    h='<h1>Mes séances</h1>';
-    if(!st.S.length)h+='<div class="col">Aucune séance. Crée-en une, ou ajoute des machines depuis le catalogue.</div>';
-    st.S.forEach(function(x){h+='<div class="card"><div class="grow"><div class="name">'+esc(x.name)+'</div><div class="mut">'+x.items.length+' machine'+(x.items.length>1?'s':'')+'</div></div><button class="chk" data-sopen="'+x.id+'">Ouvrir</button></div>'});
-    return h+'<button class="btn" data-snew="1">Nouvelle séance</button>'+(st.run?'<button class="btn alt" data-tab="run">Reprendre la séance en cours</button>':'');
+    h='<div class="session-heading"><div class="detail-kicker">TON ESPACE TRAINING</div><h1>Mes séances</h1><p class="mut">Retrouve tes entraînements ou pars d’un programme déjà construit.</p></div>';
+    h+='<div class="session-switch"><button class="session-tab" data-smode="mine" aria-pressed="'+(st.smode=="mine")+'">Mes séances <span>'+st.S.length+'</span></button><button class="session-tab" data-smode="ready" aria-pressed="'+(st.smode=="ready")+'">Programmes prêts <span>10</span></button></div>';
+    if(st.smode=="mine"){
+      h+='<div class="session-intro"><div><div class="name">Tes entraînements</div><div class="mut">Crée tes propres séances et retrouve-les ici.</div></div><button class="btn" data-snew="1">+ Créer</button></div>';
+      if(!st.S.length)h+='<div class="empty-state"><div class="empty-symbol">＋</div><div class="name">Ton espace est prêt</div><div class="mut">Crée ta première séance ou choisis un programme prêt à l’emploi.</div><button class="btn alt" data-smode="ready">Voir les programmes</button></div>';
+      st.S.forEach(function(x){h+='<div class="session-card"><div class="session-card-mark">↗</div><div class="grow"><div class="name">'+esc(x.name)+'</div><div class="mut">'+x.items.length+' exercice'+(x.items.length>1?'s':'')+' · '+esc(nl(x.items).slice(0,68))+(nl(x.items).length>68?'…':'')+'</div></div><button class="chk" data-sopen="'+x.id+'">Ouvrir</button></div>'});
+      if(st.run)h+='<button class="btn alt" data-tab="run">Reprendre la séance en cours</button>';
+    }else{
+      h+='<div class="preset-intro"><div class="detail-kicker">10 PROGRAMMES GUIDÉS</div><div class="name">Choisis ton focus du jour</div><div class="mut">Des séances orientées haut du corps, avec les machines les plus courantes. Tu pourras tout modifier après les avoir ajoutées.</div></div>';
+      PRE.forEach(function(p,i){h+='<article class="preset-card"><div class="preset-top"><span class="preset-tag">'+esc(p[3])+'</span><span class="mut">'+p[1].length+' exercices</span></div><div class="name">'+esc(p[0])+'</div><div class="mut">'+esc(p[2])+'</div><div class="preset-exercises">'+p[1].map(function(n){return '<span>'+esc(n)+'</span>'}).join('')+'</div><button class="btn preset-use" data-pre="'+i+'">Ajouter à mes séances <span>→</span></button></article>'});
+    }
+    return h;
   }
-  h='<button class="link" data-sback="1">← Mes séances</button><label>Nom de la séance<input type="text" data-sname="1" value="'+esc(s.name)+'"></label>';
+  h='<button class="link" data-sback="1">← Retour à mes séances</button><div class="session-heading"><div class="detail-kicker">PERSONNALISATION</div><h1>'+esc(s.name)+'</h1><p class="mut">Ajuste les exercices, les séries et les répétitions selon ton programme.</p></div><label>Nom de la séance<input type="text" data-sname="1" value="'+esc(s.name)+'"></label>';
   if(!s.items.length)h+='<div class="col">Cette séance est vide. Ajoute des machines depuis le catalogue.</div>';
   s.items.forEach(function(it,i){h+='<div class="col"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><div style="display:flex;gap:10px;align-items:center">'+th(it.n)+'<div class="name">'+it.n+'</div></div><button class="link" data-iremove="'+i+'" aria-label="Retirer '+it.n+'">Retirer</button></div><div style="display:flex;gap:10px"><label class="sm">kg<input type="number" inputmode="decimal" min="0" step="0.5" data-iw="'+i+'" value="'+esc(it.w)+'"></label><label class="sm">séries<input type="number" inputmode="numeric" min="1" data-is="'+i+'" value="'+esc(it.s)+'"></label><label class="sm">reps<input type="number" inputmode="numeric" min="0" data-ir="'+i+'" value="'+esc(it.r)+'"></label></div></div>'});
-  h+='<button class="btn alt" data-tab="machines">Ajouter une machine</button>';
+  h+='<button class="btn alt" data-tab="machines">+ Ajouter une machine</button>';
   if(s.items.length)h+=st.run?'<button class="btn" data-tab="run">Reprendre la séance en cours</button>':'<button class="btn" data-start="'+s.id+'">Démarrer la séance</button>';
   return h+(st.cd==s.id?'<button class="btn alt" data-sdelok="'+s.id+'">Confirmer la suppression</button>':'<button class="link" data-sdel="'+s.id+'">Supprimer cette séance</button>');
 }
@@ -337,20 +418,29 @@ function finish(){
   st.run=null;st.tm=null;st.tab="suivi";
 }
 function calendrier(){
-  var t=new Date(),y=t.getFullYear(),mo=t.getMonth(),off=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate(),h='<h1 style="text-transform:capitalize">'+t.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})+'</h1><div class="cal">';
-  "LMMJVSD".split("").forEach(function(c){h+='<div class="w">'+c+'</div>'});
-  for(var i=0;i<off;i++)h+='<div></div>';
-  for(var d=1;d<=nd;d++){var k=key(new Date(y,mo,d)),dot=st.log[k]||(st.plan[k]&&SS(st.plan[k]));
-    h+='<button class="day'+(k==tK?' today':'')+(k==st.sel?' sel':'')+'" data-day="'+k+'" aria-label="'+fd(k)+'">'+d+'<i'+(dot?'':' style="visibility:hidden"')+'></i></button>'}
-  h+='</div><div class="mut" style="text-transform:capitalize;margin-top:6px">'+fd(st.sel)+'</div>';
-  var l=st.log[st.sel],p=st.plan[st.sel]&&SS(st.plan[st.sel]);
-  if(l){h+='<div class="name">Séance terminée</div>';l.forEach(function(it){h+=row2(it.n,it.s.length+" série"+(it.s.length>1?"s":""),mx(it)>0?mx(it)+" kg":"")})}
-  else if(p)h+='<div class="col"><div class="name">Séance prévue : '+esc(p.name)+'</div><div class="mut">'+nl(p.items)+'</div><button class="btn alt" data-unplan="1">Annuler la planification</button></div>';
-  else{h+='<div class="col"><div class="mut">Rien de prévu ce jour-là.</div>';
-    if(st.S.length){h+='<div class="mut">Planifier une séance :</div>';st.S.forEach(function(x){h+='<button class="chk" style="text-align:left" data-plan="'+x.id+'">'+esc(x.name)+'</button>'})}
-    else h+='<div class="mut">Crée d’abord une séance.</div>';
-    h+='</div>'}
-  return h;
+  var base=new Date();base.setDate(1);base.setMonth(base.getMonth()+st.calOffset);
+  var y=base.getFullYear(),mo=base.getMonth(),off=(new Date(y,mo,1).getDay()+6)%7,nd=new Date(y,mo+1,0).getDate();
+  var monthName=base.toLocaleDateString("fr-FR",{month:"long",year:"numeric"}),h='<div class="calendar-heading"><div class="detail-kicker">TON RYTHME</div><h1>Calendrier</h1><p class="mut">Planifie tes séances et visualise ta régularité.</p></div>';
+  var planned=Object.keys(st.plan).filter(function(k){return k.slice(0,7)==key(base).slice(0,7)}).length,done=Object.keys(st.log).filter(function(k){return k.slice(0,7)==key(base).slice(0,7)}).length;
+  h+='<section class="calendar-summary"><div><strong>'+done+'</strong><span>séances faites</span></div><div><strong>'+planned+'</strong><span>à venir / prévues</span></div><div><strong>'+ (done+planned)+'</strong><span>rendez-vous sport</span></div></section>';
+  h+='<section class="calendar-panel"><div class="calendar-monthbar"><button class="month-arrow" data-calprev="1" aria-label="Mois précédent">‹</button><div class="calendar-month">'+monthName+'</div><button class="month-arrow" data-calnext="1" aria-label="Mois suivant">›</button></div><button class="calendar-today" data-caltoday="1">Aujourd’hui</button><div class="cal cal-premium">';
+  ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"].forEach(function(c){h+='<div class="w">'+c+'</div>'});
+  for(var i=0;i<off;i++)h+='<div class="calendar-empty"></div>';
+  for(var d=1;d<=nd;d++){
+    var k=key(new Date(y,mo,d)),hasLog=!!st.log[k],hasPlan=!!(st.plan[k]&&SS(st.plan[k]));
+    h+='<button class="day day-premium'+(k==tK?' today':'')+(k==st.sel?' sel':'')+(hasLog?' has-done':'')+(hasPlan?' has-plan':'')+'" data-day="'+k+'"><span>'+d+'</span>'+(hasLog||hasPlan?'<i></i>':'<i class="empty-dot"></i>')+'</button>';
+  }
+  h+='</div><div class="calendar-legend"><span><i class="legend-done"></i> Séance terminée</span><span><i class="legend-plan"></i> Séance prévue</span></div></section>';
+  var selectedDate=new Date(st.sel+"T12:00:00"),l=st.log[st.sel],p=st.plan[st.sel]&&SS(st.plan[st.sel]);
+  h+='<section class="selected-day"><div class="selected-day-head"><div><div class="detail-kicker">JOUR SÉLECTIONNÉ</div><div class="name" style="text-transform:capitalize">'+fd(st.sel)+'</div></div><span class="selected-date">'+("0"+selectedDate.getDate()).slice(-2)+'</span></div>';
+  if(l){h+='<div class="calendar-status done-status">✓ Séance terminée</div>';l.forEach(function(it){h+=row2(it.n,it.s.length+" série"+(it.s.length>1?"s":""),mx(it)>0?mx(it)+" kg":"")})}
+  else if(p){h+='<div class="calendar-status plan-status">◷ Séance planifiée</div><div class="name">'+esc(p.name)+'</div><div class="mut">'+esc(nl(p.items))+'</div><button class="btn alt" data-unplan="1">Annuler la planification</button>'}
+  else{
+    h+='<div class="calendar-status free-status">Journée disponible</div><div class="mut">Tu peux garder cette journée libre ou y placer un entraînement.</div>';
+    if(st.S.length){h+='<div class="plan-picker-title">Planifier une séance</div><div class="plan-options">';st.S.forEach(function(x){h+='<button class="plan-option" data-plan="'+x.id+'"><span>'+esc(x.name)+'</span><b>+</b></button>'});h+='</div>'}
+    else h+='<button class="btn alt" data-tab="seance">Découvrir les programmes</button>';
+  }
+  return h+'</section>';
 }
 function sess(n){var o=[];Object.keys(st.log).sort().forEach(function(k){st.log[k].forEach(function(it){if(it.n==n&&mx(it)>0)o.push({w:mx(it),s:it.s})})});return o}
 function adv(n){
@@ -415,7 +505,8 @@ document.addEventListener("click",function(e){
     st.msg="Ajoutée à « "+esc(s.name)+" ».";
   }
   else if(d.obj)st.obj=d.obj;
-  else if(d.pre){var p=PRE[+d.pre],ns={id:nid(),name:p[0],items:p[1].filter(ex).map(mk)};st.S.push(ns);st.sv=ns.id;st.tab="seance"}
+  else if(d.smode){st.smode=d.smode;st.sv=""}
+  else if(d.pre){var p=PRE[+d.pre],ns={id:nid(),name:p[0],items:p[1].filter(ex).map(mk)};st.S.push(ns);st.sv=ns.id;st.smode="mine";st.tab="seance"}
   else if(d.sopen)st.sv=d.sopen;
   else if(d.sback){st.sv="";st.cd=""}
   else if(d.snew){var n2={id:nid(),name:"Séance "+(st.S.length+1),items:[]};st.S.push(n2);st.sv=n2.id}
@@ -430,6 +521,9 @@ document.addEventListener("click",function(e){
   else if(d.skip)st.tm=null;
   else if(d.quit){st.run=null;st.tm=null;st.tab="seance"}
   else if(d.cm)st.cm=d.cm;
+  else if(d.calprev){st.calOffset--;var cd=new Date();cd.setDate(1);cd.setMonth(cd.getMonth()+st.calOffset);st.sel=key(cd)}
+  else if(d.calnext){st.calOffset++;var cd2=new Date();cd2.setDate(1);cd2.setMonth(cd2.getMonth()+st.calOffset);st.sel=key(cd2)}
+  else if(d.caltoday){st.calOffset=0;st.sel=tK}
   else if(d.day)st.sel=d.day;
   else if(d.plan)st.plan[st.sel]=d.plan;
   else if(d.unplan)delete st.plan[st.sel];

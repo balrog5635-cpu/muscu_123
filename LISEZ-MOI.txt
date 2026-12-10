@@ -1,20 +1,15 @@
-MUSCU – VERSION 3 PREMIUM
+MUSCU V3 PREMIUM — MISE À JOUR SÉANCES & CALENDRIER
 
-Contenu
-- index.html : application et interface mises à jour
-- machines.js : catalogue des machines
-- manifest.webmanifest, sw.js et icônes : installation PWA et fonctionnement hors ligne
-- dossier image/ : photos WebP des machines déjà intégrées (tu peux en ajouter d’autres)
+Ouvrir index.html ou publier l'ensemble du dossier sur GitHub Pages.
 
-Nouveautés
-1. Fiches machines enrichies : schéma anatomique stylisé, muscles sollicités, installation, exécution et erreurs fréquentes.
-2. Sauvegarde automatique locale : une copie miroir des séances, favoris, historique, planning et préférences est conservée dans le stockage du navigateur.
-3. Refonte visuelle premium : interface sombre énergique, accent vert électrique, accueil simplifié, cartes aérées et navigation flottante. Les logos et icônes d’origine sont conservés sans modification.
+Nouveautés :
+- Espace Séances séparé en « Mes séances » et « Programmes prêts ».
+- 10 programmes guidés, principalement orientés haut du corps : pectoraux, dos, épaules et bras.
+- Les programmes sont copiés dans « Mes séances » avant utilisation et restent modifiables.
+- Calendrier mensuel repensé : navigation entre les mois, bouton Aujourd'hui, repères visuels pour les séances terminées et planifiées, détail du jour sélectionné et planification rapide.
+- Le cache hors ligne a été versionné pour forcer le chargement de cette mise à jour.
 
-Installation
-1. Décompresse le ZIP dans un nouveau dossier.
-2. Ouvre index.html pour un essai local. Pour installer la PWA et profiter correctement du mode hors ligne, héberge le dossier sur un site HTTPS ou utilise un serveur local.
-3. Si tu as déjà des images, copie ton dossier « image » à côté de index.html. Le site essaie les fichiers .webp, .jpg et .png.
+Les logos/icônes d'origine et les fonctions existantes sont conservés.
+Les données locales (séances, favoris, historique et planning) restent stockées dans le navigateur.
 
-À savoir sur la sauvegarde
-La sauvegarde automatique est locale : elle protège contre certaines pertes de données dans le stockage du site, mais elle ne synchronise pas les appareils et ne survit pas à l'effacement complet des données du navigateur ou à la suppression du profil. Pour un transfert entre appareils ou une vraie sauvegarde externe, il faudra ajouter une exportation ou une synchronisation dédiée.
+Fichiers à publier ensemble : index.html, machines.js, manifest.webmanifest, sw.js, icon-180.png, icon-192.png et dossier image/.

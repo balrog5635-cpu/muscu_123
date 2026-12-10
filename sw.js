@@ -1,4 +1,4 @@
-const CACHE = 'muscu-v3-premium-1';
+const CACHE = 'muscu-v3-premium-2';
 const FILES = ['./', './index.html', './machines.js', './manifest.webmanifest', './icon-192.png', './icon-180.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
