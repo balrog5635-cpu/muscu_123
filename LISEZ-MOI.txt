@@ -1,20 +1,11 @@
-MUSCU V5 – REFONTE VISUELLE PREMIUM
+MUSCU V4 – TABLEAU DE BORD ET ESPACES SPORTIFS
 
 Contenu
 - index.html : application complète
 - machines.js : catalogue de machines existant
 - manifest.webmanifest, sw.js et icônes : installation PWA et cache hors ligne
 
-Fonctionnalités conservées de V4
-- Tableau de bord central, Mes salles, Mon quotidien et mini-coach local.
-- Catalogue, séances, favoris, calendrier, suivi et sauvegarde locale de V3.
-
-Nouveautés V5
-- Nouvelle identité visuelle sombre avec accent vert électrique et touches chaudes.
-- Tableau de bord réorganisé autour d’un grand visuel d’accueil, de statistiques lisibles et de raccourcis hiérarchisés.
-- Navigation flottante, cartes plus sobres, typographie et espacements retravaillés.
-
-Fonctionnalités V4
+Nouveautés V4
 1. Tableau de bord central avec raccourcis vers les nouveaux espaces.
 2. Mes salles : créer plusieurs salles, sélectionner les machines du catalogue et ajouter du matériel personnalisé. La salle active sert de contexte au mini-coach.
 3. Mon quotidien : noter les quantités d'eau et enregistrer les activités extérieures (type, durée, distance et notes).
