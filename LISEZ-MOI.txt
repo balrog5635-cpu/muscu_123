@@ -55,3 +55,12 @@ MISE A JOUR V3.5 - SUIVI MODIFIABLE
 - Comparaison des charges avec la seance precedente pour chaque exercice (hausse, baisse ou stabilite).
 - Modification directe des seances deja enregistrees : choix d'une autre machine du catalogue, correction des charges et repetitions, ajout/suppression de series, ajout/suppression d'exercices.
 - Sauvegarde automatique des modifications dans l'historique local existant.
+
+
+VERSION 3.6 — REfonte visuelle
+- Interface plus sobre et professionnelle : couleurs moins saturées, cartes simplifiées et espacements harmonisés.
+- Tableau de bord moins enfantin, avec repères typographiques au lieu des emojis.
+- Catalogue machines clarifié et recherche plus directe.
+- Silhouette anatomique retravaillée et carte musculaire interactive conservée.
+- Navigation, fiches machines, séances et calendrier harmonisés.
+- Logos, icônes de l’application, catalogue, images et données locales conservés.
