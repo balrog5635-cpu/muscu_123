@@ -220,6 +220,51 @@ nav button[aria-current="page"]{background:var(--acc);color:#11150b;box-shadow:0
 .dash-panel,.generator-panel{background:linear-gradient(145deg,#1b2529,#12191d);border:1px solid #303d42;border-radius:19px;padding:16px;margin:13px 0;display:flex;flex-direction:column;gap:11px}
 .dash-panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.goal-select{font-size:11px;color:var(--mut);display:flex;align-items:center;gap:5px}.goal-select select,.generator-panel select{background:#10171a;border:1px solid #35434a;border-radius:10px;color:var(--ink);padding:9px;font:inherit}
 .goal-count{display:flex;align-items:baseline;gap:6px}.goal-count strong{font-size:34px;color:var(--acc);font-weight:900}.goal-count span{color:var(--mut);font-size:13px}.goal-track{height:9px;background:#303b40;border-radius:99px;overflow:hidden}.goal-track i{height:100%;display:block;background:var(--acc);border-radius:99px;transition:width .25s}.dash-exercises{display:flex;gap:6px;flex-wrap:wrap}.dash-exercises span{font-size:11px;padding:6px 9px;border-radius:99px;background:#273238;color:#dce4df}.recent-progress{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #303b40;font-size:12px}.recent-progress b{color:var(--acc)}.dash-resume{width:100%}.generator-panel label{display:flex;flex-direction:column;gap:7px}.generator-preview{display:flex;flex-direction:column;gap:8px;padding:13px;border-radius:13px;background:#10171a;color:var(--mut);font-size:12px}.generator-preview b{color:var(--ink)}.generator-preview span:before{content:"✓";color:var(--acc);margin-right:8px}.comparison-values{display:flex;align-items:center;justify-content:space-between;gap:10px}.comparison-values span{display:flex;flex-direction:column;gap:3px}.comparison-values b{font-size:20px}.comparison-values small{color:var(--mut)}.comparison-values strong{color:var(--mut);font-size:17px}.comparison-values .positive{color:#65d99b}.comparison-values .negative{color:#ffad66}.detail-machine-photo{width:76px;height:76px;border-radius:15px;overflow:hidden;background:#222d32;display:flex;align-items:center;justify-content:center;flex-shrink:0}.detail-machine-photo img{width:100%;height:100%;object-fit:cover}
+
+/* V3.4 — tableau de bord compact et coloré */
+.dash-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:0}
+.dash-date{font-size:12px;color:#a8b2b4;text-transform:capitalize;margin-bottom:6px}
+.dash-head h1{font-size:clamp(25px,4vw,34px);letter-spacing:-.05em}
+.dash-sub{font-size:13px;color:#9aa5a5;margin-top:5px}
+.dash-avatar{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#d7ff45,#9dc72d);color:#15200a;font-size:23px;font-weight:950;box-shadow:0 7px 22px #b4e43a22}
+.dash-welcome{position:relative;overflow:hidden;min-height:132px;border-radius:22px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(110deg,#202b29,#18211f 60%,#1a2724);border:1px solid #39483e}
+.dash-overline{font-size:10px;font-weight:900;letter-spacing:.15em;color:#d7ff45;margin-bottom:8px}
+.dash-welcome-title{font-size:19px;font-weight:850;letter-spacing:-.035em;margin-bottom:13px;max-width:440px}
+.dash-main-btn{border:0;border-radius:12px;padding:0 16px;min-height:42px;background:#d7ff45;color:#11180a;font-size:13px;font-weight:900;box-shadow:0 6px 18px #d7ff4522}
+.dash-welcome-art{font-size:62px;opacity:.9;filter:drop-shadow(0 6px 18px #d7ff4533);padding:0 12px}
+.dash-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.dash-tile{min-width:0;min-height:190px;padding:16px;border-radius:19px;display:flex;flex-direction:column;gap:8px;color:#101719;border:1px solid #ffffff20;box-shadow:0 10px 24px #0003}
+.tile-lime{background:linear-gradient(145deg,#e1ff72,#b9e93e)}
+.tile-blue{background:linear-gradient(145deg,#8fe1ff,#55b7ed)}
+.tile-violet{background:linear-gradient(145deg,#c8b7ff,#9d8bea)}
+.tile-orange{background:linear-gradient(145deg,#ffc28e,#ff985e)}
+.tile-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.tile-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#ffffff75;font-size:25px}
+.tile-tag{font-size:9px;font-weight:950;letter-spacing:.1em;opacity:.7;text-align:right}
+.tile-value{font-size:36px;font-weight:950;letter-spacing:-.07em;line-height:1;margin-top:5px}
+.tile-value small{font-size:16px;letter-spacing:-.02em;opacity:.65}
+.tile-label{font-size:12px;font-weight:850;line-height:1.3;min-height:30px}
+.tile-progress{height:6px;background:#17201f25;border-radius:99px;overflow:hidden;margin-top:1px}
+.tile-progress i{display:block;height:100%;border-radius:99px;background:#17201f}
+.tile-setting{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:#17201f}
+.tile-setting select{height:28px;min-height:28px;padding:0 6px;border:0;border-radius:7px;background:#ffffff85;color:#152019;font-size:11px;font-weight:800}
+.tile-hint{font-size:10px;line-height:1.35;opacity:.72;font-weight:700;margin-top:auto}
+.tile-step-edit{display:flex;align-items:center;gap:6px}
+.tile-step-edit input{height:31px;min-height:31px;width:100%;min-width:0;padding:0 8px;border:1px solid #142b3826;border-radius:8px;background:#ffffff9a;color:#14232a;font-size:12px;font-weight:800}
+.tile-step-edit span{font-size:10px;font-weight:850}
+.dash-lower{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.dash-lower-card{min-width:0;padding:17px;border-radius:19px;background:linear-gradient(145deg,#192126,#12191d);border:1px solid #2c373d}
+.dash-section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;font-weight:900;margin-bottom:11px}
+.dash-text-btn{border:0;background:none;color:#d7ff45;font-size:11px;font-weight:800;padding:6px}
+.dash-last-date{font-size:13px;text-transform:capitalize;color:#dfe7e2;font-weight:750}
+.dash-last-count{font-size:11px;color:#9aa5a5;margin-top:4px}
+.dash-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.dash-tags span{padding:6px 8px;border-radius:8px;background:#28343a;color:#cbd5d0;font-size:10px;font-weight:700}
+.dash-empty{font-size:12px;color:#9aa5a5;padding:10px 0}
+.dash-shortcuts button{width:100%;border:0;border-top:1px solid #2c373d;background:none;color:#e8eeea;display:flex;align-items:center;gap:9px;text-align:left;padding:10px 0;font-size:12px;font-weight:750}
+.dash-shortcuts button span{font-size:17px}.dash-shortcuts button b{margin-left:auto;color:#d7ff45}
+@media(max-width:760px){.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-tile{min-height:172px}.dash-lower{grid-template-columns:1fr 1fr}}
+@media(max-width:430px){main{padding:22px 15px 108px;gap:13px}.dash-welcome{min-height:120px;padding:17px}.dash-welcome-title{font-size:16px;max-width:245px}.dash-welcome-art{font-size:46px;padding:0}.dash-grid{gap:9px}.dash-tile{min-height:166px;padding:12px;border-radius:16px}.tile-value{font-size:31px}.tile-icon{width:36px;height:36px;font-size:22px}.tile-tag{font-size:8px}.dash-lower{grid-template-columns:1fr}.dash-head h1{font-size:26px}}
 </style>
 </head>
 <body>
@@ -271,7 +316,7 @@ function nid(){return "s"+Date.now().toString(36)+Math.floor(Math.random()*99)}
   }catch(e){}
 })();
 var tK=key(new Date()),pf=ld("prof2",{});
-var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,smode:"mine",calOffset:0,weekGoal:+(pf.weekGoal||3),genGroup:"Haut du corps",genDays:3,notes:ld("muscu_notes_v1",{}),qmode:"all",muscleMap:false,mview:"front",addm:{id:"",name:"",w:"",s:3,r:10}};
+var st={tab:"accueil",g:"Tous",q:"",open:"",sv:"",cd:"",msg:"",cm:"",sel:tK,obj:OB[pf.obj]?pf.obj:"hyper",tm:null,smode:"mine",calOffset:0,weekGoal:+(pf.weekGoal||3),genGroup:"Haut du corps",genDays:3,notes:ld("muscu_notes_v1",{}),stepLog:ld("muscu_steps_v1",{}),qmode:"all",muscleMap:false,mview:"front",addm:{id:"",name:"",w:"",s:3,r:10}};
 function arr(k){var v=ld(k,[]);return (Array.isArray(v)?v:[]).filter(function(n){return typeof n=="string"&&ex(n)})}
 st.fav=arr("fav2");st.log=ld("log2",{});st.plan=ld("plan2",{});st.run=ld("run2",null);
 if(st.run&&!Array.isArray(st.run.items))st.run=null;
@@ -285,7 +330,7 @@ if(!sv){var old=arr("seance2");if(old.length)st.S=[{id:"s1",name:"Ma séance",it
 st.S.forEach(function(x){x.items=x.items.filter(function(i){return i&&ex(i.n)})});
 function save(){
   try{
-    var data={seances3:st.S,fav2:st.fav,log2:st.log,plan2:st.plan,run2:st.run,prof2:{obj:st.obj,weekGoal:st.weekGoal},muscu_notes_v1:st.notes};
+    var data={seances3:st.S,fav2:st.fav,log2:st.log,plan2:st.plan,run2:st.run,prof2:{obj:st.obj,weekGoal:st.weekGoal},muscu_notes_v1:st.notes,muscu_steps_v1:st.stepLog};
     Object.keys(data).forEach(function(k){localStorage.setItem(k,JSON.stringify(data[k]))});
     // Copie miroir automatique sur le même navigateur et le même appareil.
     localStorage.setItem("muscu_auto_backup_v1",JSON.stringify({savedAt:new Date().toISOString(),data:data}));
@@ -387,30 +432,28 @@ function fiche(){
   return h;
 }
 function accueil(){
-  var pid=st.plan[tK],ps=pid&&SS(pid),month=Object.keys(st.log).filter(function(k){return k.slice(0,7)==tK.slice(0,7)}).length,total=Object.keys(st.log).length;
-  var title=st.run?'Ta séance continue.':(ps?'Prêt à passer à l’action ?':'Chaque séance compte.');
-  var desc=st.run?'Reprends là où tu en étais et avance à ton rythme.':(ps?'Ta prochaine séance est déjà planifiée. Il ne reste qu’à commencer.':'Construis ton entraînement, choisis tes machines et lance-toi.');
-  var action=st.run?'<button class="btn" data-tab="run">Reprendre ma séance →</button>':(ps?'<button class="btn" data-start="'+ps.id+'">Lancer ma séance →</button>':'<button class="btn" data-tab="machines">Découvrir les machines →</button>');
-  var d=new Date(tK+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-  var h='<div class="home-top"><div class="home-date">'+esc(d)+'</div><div class="home-eyebrow">Ton espace entraînement</div></div>';
-  h+='<section class="home-hero"><div class="home-copy"><div class="home-eyebrow">Focus · régularité · progression</div><h1 class="home-title">'+title.replace('compte.','<em>compte.</em>').replace('action ?','<em>action ?</em>')+'</h1><div class="home-sub">'+desc+'</div>'+action+'</div><div class="home-orbit" aria-hidden="true"><span>GO</span></div></section>';
-  h+='<section class="home-stats"><div class="home-stat"><strong>'+month+'</strong><span>Ce mois-ci</span></div><div class="home-stat"><strong>'+total+'</strong><span>Séances au total</span></div><div class="home-stat"><strong>'+st.S.length+'</strong><span>Programmes créés</span></div></section>';
-  var weekStart=new Date(tK+"T12:00:00");weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));var weekKeys=Object.keys(st.log).filter(function(k){var dt=new Date(k+"T12:00:00");return dt>=weekStart&&dt<=new Date(tK+"T12:00:00")});var goal=Math.max(1,Math.min(7,st.weekGoal||3)),pct=Math.min(100,Math.round(weekKeys.length/goal*100));
-  h+='<section class="dash-panel"><div class="dash-panel-head"><div><div class="detail-kicker">CETTE SEMAINE</div><div class="name">Ton objectif</div></div><label class="goal-select">Objectif <select id="weekGoal"><option value="2"'+(goal==2?' selected':'')+'>2 séances</option><option value="3"'+(goal==3?' selected':'')+'>3 séances</option><option value="4"'+(goal==4?' selected':'')+'>4 séances</option><option value="5"'+(goal==5?' selected':'')+'>5 séances</option><option value="6"'+(goal==6?' selected':'')+'>6 séances</option></select></label></div><div class="goal-count"><strong>'+weekKeys.length+'</strong><span>/ '+goal+' séances</span></div><div class="goal-track"><i style="width:'+pct+'%"></i></div><div class="mut">'+(weekKeys.length>=goal?'Objectif hebdomadaire atteint. Continue à ton rythme.':(goal-weekKeys.length)+' séance(s) pour atteindre ton objectif.')+'</div></section>';
-  var allDays=Object.keys(st.log).sort().reverse(),lastDay=allDays[0],lastItems=lastDay?st.log[lastDay]:[];
-  if(lastDay){h+='<section class="dash-panel"><div class="detail-kicker">DERNIÈRE SÉANCE · '+fd(lastDay)+'</div><div class="name">'+lastItems.length+' exercice(s) enregistré(s)</div><div class="dash-exercises">'+lastItems.slice(0,4).map(function(x){return '<span>'+esc(x.n)+'</span>'}).join('')+(lastItems.length>4?'<span>+'+(lastItems.length-4)+'</span>':'')+'</div><button class="link" data-tab="suivi">Voir le détail et ma progression →</button></section>';var recent=lastItems.filter(function(x){return mx(x)>0}).slice(-3);if(recent.length){h+='<section class="dash-panel"><div class="detail-kicker">PROGRESSION RÉCENTE</div><div class="name">Dernières charges enregistrées</div>';recent.forEach(function(x){h+='<div class="recent-progress"><span>'+esc(x.n)+'</span><b>'+mx(x)+' kg</b></div>'});h+='<button class="link" data-tab="suivi">Analyser mes performances →</button></section>';}}
-  else h+='<section class="dash-panel"><div class="name">Ta première séance apparaîtra ici</div><div class="mut">Enregistre un entraînement pour commencer ton historique.</div></section>';
-  if(st.run)h+='<button class="btn dash-resume" data-tab="run">▶ Reprendre ma séance en cours</button>';
-
-  if(st.log[tK]&&!st.run)h+='<div class="home-note"><b>Bien joué !</b> Tu as déjà enregistré une séance aujourd’hui. La régularité se construit un jour après l’autre.</div>';
-  h+='<div class="home-section-head"><h2>Ton espace, tes règles</h2></div><section class="home-quick">';
-  h+='<button class="card" data-tab="machines"><span class="quick-icon">⌕</span><span class="grow"><span class="name">Catalogue machines</span><span class="mut">Trouve ton prochain exercice</span></span></button>';
-  h+='<button class="card" data-tab="seance"><span class="quick-icon">↗</span><span class="grow"><span class="name">Mes séances</span><span class="mut">Compose ton entraînement</span></span></button>';
-  h+='<button class="card" data-tab="calendrier"><span class="quick-icon">▦</span><span class="grow"><span class="name">Calendrier</span><span class="mut">Organise ta semaine</span></span></button>';
-  h+='<button class="card" data-tab="suivi"><span class="quick-icon">⌁</span><span class="grow"><span class="name">Ma progression</span><span class="mut">Retrouve ton historique</span></span></button></section>';
-  h+='<div class="home-section-head"><h2>Choisis ton objectif</h2></div><div class="chips">';
-  Object.keys(OB).forEach(function(k){h+='<button class="chip" data-obj="'+k+'" aria-pressed="'+(k==st.obj)+'">'+OB[k][0]+'</button>'});
-  h+='<div class="home-note">Pas besoin d’en faire trop : <b>avance à ton rythme</b>, garde une bonne technique et prends le temps de récupérer.</div>';
+  var logs=Object.keys(st.log).sort().reverse(),month=logs.filter(function(k){return k.slice(0,7)==tK.slice(0,7)}).length;
+  var weekStart=new Date(tK+"T12:00:00");weekStart.setDate(weekStart.getDate()-((weekStart.getDay()+6)%7));
+  var weekLogs=logs.filter(function(k){var d=new Date(k+"T12:00:00");return d>=weekStart&&d<=new Date(tK+"T12:00:00")});
+  var goal=Math.max(1,Math.min(7,st.weekGoal||3)),pct=Math.min(100,Math.round(weekLogs.length/goal*100));
+  var todaySteps=Math.max(0,parseInt(st.stepLog[tK],10)||0),records={};
+  logs.forEach(function(k){(st.log[k]||[]).forEach(function(it){var v=mx(it);if(v>0)records[it.n]=Math.max(records[it.n]||0,v)})});
+  var recordCount=Object.keys(records).length,lastDay=logs[0],lastItems=lastDay?(st.log[lastDay]||[]):[];
+  var pid=st.plan[tK],ps=pid&&SS(pid);
+  var title=st.run?"Séance en cours":(ps?"Prêt pour aujourd’hui ?":"Bienvenue dans ton espace.");
+  var action=st.run?'<button class="dash-main-btn" data-tab="run">▶ Reprendre ma séance</button>':(ps?'<button class="dash-main-btn" data-start="'+ps.id+'">▶ Démarrer ma séance</button>':'<button class="dash-main-btn" data-tab="seance">＋ Préparer une séance</button>');
+  var h='<div class="dash-head"><div><div class="dash-date">'+esc(new Date(tK+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}))+'</div><h1>'+title+'</h1><div class="dash-sub">Ton activité et tes progrès, en un coup d’œil.</div></div><div class="dash-avatar">M</div></div>';
+  h+='<section class="dash-welcome"><div><div class="dash-overline">TON ESPACE MUSCU</div><div class="dash-welcome-title">'+(st.run?'Continue là où tu en étais.':(ps?'Ta prochaine séance est planifiée.':'Prêt à construire ta progression ?'))+'</div>'+action+'</div><div class="dash-welcome-art" aria-hidden="true">⚡</div></section>';
+  h+='<section class="dash-grid">';
+  h+='<article class="dash-tile tile-lime"><div class="tile-top"><span class="tile-icon">🏋️</span><span class="tile-tag">CETTE SEMAINE</span></div><div class="tile-value">'+weekLogs.length+'<small> / '+goal+'</small></div><div class="tile-label">Séances réalisées</div><div class="tile-progress"><i style="width:'+pct+'%"></i></div><label class="tile-setting">Objectif <select id="weekGoal"><option value="2"'+(goal==2?' selected':'')+'>2</option><option value="3"'+(goal==3?' selected':'')+'>3</option><option value="4"'+(goal==4?' selected':'')+'>4</option><option value="5"'+(goal==5?' selected':'')+'>5</option><option value="6"'+(goal==6?' selected':'')+'>6</option></select><span>par semaine</span></label></article>';
+  h+='<article class="dash-tile tile-blue"><div class="tile-top"><span class="tile-icon">👟</span><span class="tile-tag">AUJOURD’HUI</span></div><div class="tile-value" id="stepDisplay">'+todaySteps.toLocaleString("fr-FR")+'</div><div class="tile-label">Pas enregistrés</div><div class="tile-step-edit"><input id="stepCount" type="number" min="0" max="100000" step="100" inputmode="numeric" placeholder="Ajouter mes pas" value="'+(todaySteps||'')+'"><span>Pas</span></div><div class="tile-hint">Saisie manuelle · synchronisation santé à venir</div></article>';
+  h+='<article class="dash-tile tile-violet"><div class="tile-top"><span class="tile-icon">📈</span><span class="tile-tag">PROGRESSION</span></div><div class="tile-value">'+month+'</div><div class="tile-label">Séances ce mois-ci</div><div class="tile-hint">'+logs.length+' séances enregistrées au total</div></article>';
+  h+='<article class="dash-tile tile-orange"><div class="tile-top"><span class="tile-icon">🏆</span><span class="tile-tag">TES PERFORMANCES</span></div><div class="tile-value">'+recordCount+'</div><div class="tile-label">Exercices avec une charge enregistrée</div><div class="tile-hint">Tes meilleures charges sont dans Suivi.</div></article>';
+  h+='</section>';
+  h+='<section class="dash-lower"><div class="dash-lower-card"><div class="dash-section-title"><span>Dernière séance</span><button class="dash-text-btn" data-tab="suivi">Tout voir →</button></div>';
+  if(lastDay){h+='<div class="dash-last-date">'+esc(new Date(lastDay+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}))+'</div><div class="dash-last-count">'+lastItems.length+' exercice(s) enregistré(s)</div><div class="dash-tags">'+lastItems.slice(0,4).map(function(x){return '<span>'+esc(x.n)+'</span>'}).join('')+(lastItems.length>4?'<span>+'+(lastItems.length-4)+'</span>':'')+'</div>'}
+  else h+='<div class="dash-empty">Tes séances terminées apparaîtront ici.</div>';
+  h+='</div><div class="dash-lower-card dash-shortcuts"><div class="dash-section-title">Accès rapides</div><button data-tab="machines"><span>🧩</span> Catalogue machines <b>→</b></button><button data-tab="seance"><span>📋</span> Mes programmes <b>→</b></button><button data-tab="suivi"><span>📊</span> Analyse détaillée <b>→</b></button></div></section>';
   return h;
 }
 function seance(){
@@ -533,7 +576,7 @@ document.addEventListener("input",function(e){
   if(!st.run||(d.w===undefined&&d.r===undefined))return;
   var a=st.run.items[st.run.k].s;if(d.w!==undefined)a[+d.w].w=t.value;else a[+d.r].r=t.value;save();
 });
-document.addEventListener("change",function(e){if(e.target.id=="sl"){st.addm.id=e.target.value;draw()}else if(e.target.id=="weekGoal"){st.weekGoal=+e.target.value;save();draw()}else if(e.target.id=="genGroup"){st.genGroup=e.target.value}else if(e.target.id=="genDays"){st.genDays=+e.target.value}});
+document.addEventListener("change",function(e){if(e.target.id=="sl"){st.addm.id=e.target.value;draw()}else if(e.target.id=="weekGoal"){st.weekGoal=+e.target.value;save();draw()}else if(e.target.id=="stepCount"){var v=Math.max(0,Math.min(100000,parseInt(e.target.value,10)||0));st.stepLog[tK]=v;save();var d=document.getElementById("stepDisplay");if(d)d.textContent=v.toLocaleString("fr-FR")}else if(e.target.id=="genGroup"){st.genGroup=e.target.value}else if(e.target.id=="genDays"){st.genDays=+e.target.value}});
 document.addEventListener("click",function(e){
   var t=e.target.closest("button,[data-muscle]");if(!t)return;var d=t.dataset;st.msg=d.addgo?st.msg:"";
   if(d.tab){st.tab=d.tab;st.open=""}

@@ -41,3 +41,10 @@ MISE À JOUR V3.3 — TABLEAU DE BORD ET PROGRAMMES
 - Séances : générateur de programmes par focus musculaire et nombre de séances (2 à 4), avec séances créées modifiables.
 - Fiches machines : photo de la machine lorsqu'une image correspondante est disponible, muscles, réglages, exécution et erreurs fréquentes.
 - Le cache hors ligne a été renouvelé. Les logos et icônes de la V3.2 sont conservés sans modification.
+
+
+MISE A JOUR V3.4 - TABLEAU DE BORD
+- Nouveau tableau de bord compact avec quatre cartes colorees : seances, pas, activite du mois et performances.
+- Saisie manuelle des pas du jour, sauvegardee localement sur cet appareil.
+- Objectif hebdomadaire reglable et resume de la derniere seance.
+- Les pas ne sont pas encore synchronises automatiquement avec Apple Sante ou Android Health Connect : une application web seule ne peut pas lire librement ces donnees. Une passerelle native sera necessaire pour une synchronisation directe.
