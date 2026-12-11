@@ -48,3 +48,10 @@ MISE A JOUR V3.4 - TABLEAU DE BORD
 - Saisie manuelle des pas du jour, sauvegardee localement sur cet appareil.
 - Objectif hebdomadaire reglable et resume de la derniere seance.
 - Les pas ne sont pas encore synchronises automatiquement avec Apple Sante ou Android Health Connect : une application web seule ne peut pas lire librement ces donnees. Une passerelle native sera necessaire pour une synchronisation directe.
+
+
+MISE A JOUR V3.5 - SUIVI MODIFIABLE
+- Historique detaille des seances avec charges et repetitions par serie.
+- Comparaison des charges avec la seance precedente pour chaque exercice (hausse, baisse ou stabilite).
+- Modification directe des seances deja enregistrees : choix d'une autre machine du catalogue, correction des charges et repetitions, ajout/suppression de series, ajout/suppression d'exercices.
+- Sauvegarde automatique des modifications dans l'historique local existant.
