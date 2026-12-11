@@ -33,3 +33,11 @@ MISE À JOUR 3.2 — CARTE MUSCULAIRE INTERACTIVE
 - Zones musculaires directement sélectionnables sur le schéma.
 - Les boutons de zones et le schéma filtrent ensemble le catalogue.
 - Navigation clavier possible sur les zones du schéma.
+
+
+MISE À JOUR V3.3 — TABLEAU DE BORD ET PROGRAMMES
+- Accueil : résumé de la dernière séance, objectif hebdomadaire réglable et raccourci de reprise.
+- Suivi : comparaison des deux dernières performances de l'exercice sélectionné, en complément des graphiques et records.
+- Séances : générateur de programmes par focus musculaire et nombre de séances (2 à 4), avec séances créées modifiables.
+- Fiches machines : photo de la machine lorsqu'une image correspondante est disponible, muscles, réglages, exécution et erreurs fréquentes.
+- Le cache hors ligne a été renouvelé. Les logos et icônes de la V3.2 sont conservés sans modification.
